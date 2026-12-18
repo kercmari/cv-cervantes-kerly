@@ -153,9 +153,9 @@ footer{background:var(--pale);text-align:center;padding:44px 20px 36px}footer b{
 /* En pantallas grandes la sección mide justo una pantalla y encaja sola, sin asomar la siguiente. */
 @media(min-width:901px) and (min-height:600px){.orbit{height:100svh;scroll-snap-align:start}html{scroll-snap-type:y proximity}}
 
-/* CV: ícono de documento con flecha; en celular, ícono + "CV". */
-#cv{gap:9px}#cv .ic{width:21px;height:21px}#cv .short{display:none}
-@media(max-width:900px){#cv .long{display:none}#cv .short{display:inline}#cv{padding-inline:18px}#cv .ic{width:23px;height:23px}}
+/* CV: solo ícono (hoja con persona y flecha de descarga). El texto va en aria-label y title. */
+#cv{width:54px;height:54px;min-height:0;padding:0;border-radius:50%}#cv .ic{width:28px;height:28px}
+@media(max-width:900px){#cv{width:48px;height:48px;padding:0}}
 
 .toggle{width:44px;height:44px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;font-size:13px;box-shadow:0 4px 14px #0005}
 .lang button{min-height:40px}

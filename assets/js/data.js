@@ -5,7 +5,7 @@ const T = {
   navHome:["Inicio","Home"], navAbout:["Sobre mí","About me"], navSkills:["Habilidades","Skills"], navWork:["Proyectos","Projects"], navVideo:["Video","Video"], navContact:["Contacto","Contact"],
   iBuild:["Construyo","I build"],
   from:["De graduarme en Telemática en la ESPOL a poner agentes de IA en producción.","From a Telematics degree at ESPOL to running AI agents in production."],
-  ctaWork:["Probar demos","Try the demos"], cv:["Descargar CV","Download CV"],
+  ctaWork:["Probar demos","Try the demos"], cv:["Descargar CV en español","Download CV in English"],
   aboutTitle:["Hago que la IA trabaje con reglas claras","I make AI work within clear rules"],
   aboutText:["Dejo que el modelo converse y que el código decida lo que no puede fallar: precios, pagos y estados. Cuando hace falta criterio, entra una persona.","I let the model do the talking and code decide what can't go wrong: prices, payments and statuses. When judgement is needed, a person steps in."],
   skillTitle:["Habilidades técnicas","Technical skills"],
@@ -46,7 +46,7 @@ const FACTS = [
 /* [área, qué sé hacer, herramientas, ids de proyectos donde se ve] */
 const SKILLS = [
   [["Agentes de IA","AI agents"],["Agentes de texto y voz que usan herramientas, responden con fuentes y saben cuándo pasar el caso a una persona.","Text and voice agents that use tools, answer with sources and know when to hand over to a person."],["ElevenLabs","OpenAI","Azure OpenAI","Claude","Meta Muse","Tool calling","RAG","Evals"],["hunter","proximacx","deed"]],
-  [["Backend","Backend"],["APIs y microservicios que aguantan reintentos, pagos y avisos que llegan horas después.","APIs and microservices that survive retries, payments and callbacks that arrive hours later."],["NestJS","Node.js","Python","FastAPI",".NET Core","Laravel","Rust","WebSockets","OAuth2"],["cuadrepedido","hunter","viralted"]],
+  [["Backend","Backend"],["APIs y microservicios que aguantan reintentos, pagos y avisos que llegan horas después.","APIs and microservices that survive retries, payments and callbacks that arrive hours later."],["NestJS","Node.js","Python","FastAPI",".NET Core","Laravel","Rust","WebSockets","OAuth2"],["marcimex","cuadrepedido","hunter"]],
   [["Frontend","Frontend"],["Interfaces claras en celular y computadora, también en 3D y sin conexión.","Clear interfaces on phone and desktop, including 3D and offline."],["React","TypeScript","Vue.js","Angular","Three.js","PWA","Extensiones de Chrome"],["basevital","vitgo","traductor"]],
   [["Datos","Data"],["Pipelines de un millón de registros y búsqueda por significado.","Million-record pipelines and search by meaning."],["PostgreSQL","MySQL","MongoDB","Redis","Milvus","Apache Spark","MinIO"],["proximacx","viralted"]],
   [["Nube y despliegue","Cloud and delivery"],["Llevo el producto hasta su dominio, con pruebas y entrega continua.","I take the product all the way to its domain, with tests and continuous delivery."],["Google Cloud","Cloudflare Workers","Azure","AWS Lambda","Docker","Kubernetes","Linux","CI/CD"],["marcimex","deed","vitgo","cuadrepedido"]],
@@ -144,14 +144,14 @@ const PROJECTS = [
     links:[] },
 
   { id:"cuadrepedido", state:"online", demo:"",
-    solves:["Cupos, pagos y entregas de comida en un solo panel.","Food slots, payments and deliveries in one panel."],
+    solves:["Campañas de comida y ropa, con cupos, pagos y entregas en un solo panel.","Food and clothing campaigns, with slots, payments and deliveries in one panel."],
     tries:[["El cliente separa su cupo desde WhatsApp","Customers reserve a slot through WhatsApp"],["Un asistente revisa los comprobantes","An assistant checks payment receipts"],["Una persona toma el chat cuando quiere","A person can take over the chat any time"]],
-    note:["El panel del vendedor es privado. Así se ve por dentro.","The seller panel is private. This is what it looks like inside."],
-    name:"CuadrePedido", bg:"#ff8a00", ink:"#1c1003", accent:"#1c1003", thumb:"assets/img/cuadrepedido.webp",
-    media:{img:"assets/img/cuadrepedido.webp"}, ratio:"1400/875",
+    note:["El panel es privado. En la imagen, dos campañas que ya cerraron.","The panel is private. Pictured: two campaigns that have already closed."],
+    name:"CuadrePedido", bg:"#ff8a00", ink:"#1c1003", accent:"#1c1003", thumb:"assets/img/cuadrepedido-campanas.webp",
+    media:{img:"assets/img/cuadrepedido-campanas.webp"}, ratio:"1400/875",
     tag:["Producto propio, en línea","My own product, live"],
     title:["Pedidos del barrio, con cupos y entrega en vivo","Neighbourhood orders with limited slots and live delivery"],
-    problem:["Quien vende comida por encargo lleva cupos, pagos y entregas en chats sueltos. Cuadrar todo al final del día toma más que cocinar.","People who sell food to order track slots, payments and deliveries across scattered chats. Squaring it all up takes longer than cooking."],
+    problem:["Quien vende por encargo lleva cupos, pagos y entregas en chats sueltos. Cuadrar todo al final del día quita tiempo para vender.","People who sell to order track slots, payments and deliveries across scattered chats. Squaring it all up takes time away from selling."],
     solved:["El cliente separa su cupo y entra con WhatsApp. El vendedor ve ventas, entregas y opiniones en un panel. Un asistente revisa los comprobantes y una persona puede tomar el chat cuando quiera.","Customers reserve a slot and sign in with WhatsApp. Sellers see sales, deliveries and reviews in one panel. An assistant checks payment receipts, and a person can take over the chat at any time."],
     tech:["React 19","NestJS","Rust","PostgreSQL","Docker","Cloudflare"],
     links:[[["Visitar el sitio","Visit the site"],"https://www.cuadrepedido.com/"]] },
@@ -181,15 +181,15 @@ const PROJECTS = [
     tech:["Node.js","Python","faster-whisper","Qwen2.5","Kokoro","Chrome Extension"], links:[] },
 
   { id:"marcimex", state:"internal", demo:"", wide:true,
-    solves:["Workers que conectan herramientas internas con procesos masivos en Google Cloud.","Workers that connect internal tools to large-scale processes on Google Cloud."],
-    tries:[["Recibe el trabajo desde la herramienta interna","Takes the job from the internal tool"],["Lo integra con el proceso masivo","Hooks it into the large-scale process"],["Corre en Google Cloud","Runs on Google Cloud"]],
-    note:["Es de uso interno, por eso no hay demo ni código público.","It is for internal use, so there is no public demo or code."],
-    name:"Marcimex", bg:"#e4e9fb", ink:"#17121f", accent:"#5a2bd8", thumb:null, flow:true,
-    tag:["Workers en Google Cloud (GCP)","Workers on Google Cloud (GCP)"],
-    title:["Procesos masivos para herramientas internas","Large-scale processes for internal tools"],
-    problem:["Una herramienta interna necesita lanzar procesos con muchos registros sin hacerlos a mano.","An internal tool needs to launch processes over many records without doing them by hand."],
-    solved:["Construí workers que integran esas herramientas con los procesos masivos en Google Cloud.","I built workers that integrate those tools with the large-scale processes on Google Cloud."],
-    tech:["Google Cloud","Workers"], links:[] }
+    solves:["Crédito en línea, pagos y cargas de datos para Marcimex y otras empresas.","Online credit, payments and data loads for Marcimex and other companies."],
+    tries:[["Crédito en línea de Marcimex, con biometría de Uanataca y documentos","Marcimex online credit, with Uanataca biometrics and documents"],["Workers que llevan datos de SAP y SuccessFactors a Oracle","Workers that move data from SAP and SuccessFactors into Oracle"],["Solicitudes de pago que caducan solas y avisan a la tienda en línea","Payment requests that expire on their own and notify the online store"]],
+    note:["Son sistemas internos de los clientes, por eso no hay demo ni código público.","These are the clients' internal systems, so there is no public demo or code."],
+    name:["Consultoría en Qallariy","Consulting at Qallariy"], bg:"#e4e9fb", ink:"#17121f", accent:"#5a2bd8", thumb:null, flow:true,
+    tag:["Consultoría para Marcimex y otras empresas","Consulting for Marcimex and other companies"],
+    title:["Sistemas internos que se hablan entre sí","Internal systems that talk to each other"],
+    problem:["El crédito, los pagos y los datos de personal y materiales viven en sistemas distintos, y pasarlos a mano es lento.","Credit, payments, staff and materials data live in different systems, and moving them by hand is slow."],
+    solved:["Trabajé en APIs y workers que los conectan: cada proceso masivo entra a una cola, corre aparte y deja su estado para consultarlo.","I worked on APIs and workers that connect them: each large process enters a queue, runs separately and leaves a status you can check."],
+    tech:["NestJS","FastAPI","Oracle","SAP","Service Bus","Google Cloud"], links:[] }
 ];
 
 const TOOLS = [
