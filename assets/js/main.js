@@ -68,7 +68,7 @@ function typeRoles() {
 }
 
 /* Escena inicial: la figura completa se acerca hasta el retrato mientras se baja. */
-const full = $("#full"), face = $("#face"), hello = $("#hello"), about = $("#about"), campus = $("#campus"), scene = $(".scene");
+const full = $("#full"), face = $("#face"), hello = $("#hello"), about = $("#about"), campus = $("#campus"), seal = $("#seal"), scene = $(".scene");
 const lerp = (a, b, k) => a + (b - a) * k, span = (p, a, b) => Math.max(0, Math.min(1, (p - a) / (b - a)));
 function layer(e, o) { e.style.opacity = o; e.style.visibility = o < .02 ? "hidden" : "visible"; }
 function drawScene() {
@@ -86,7 +86,15 @@ function drawScene() {
   const out = span(k, .05, .35), inn = span(k, .6, .95);
   layer(hello, 1 - out); hello.style.transform = `translateY(${-50 * out}px)`;
   layer(about, inn); about.style.transform = `translateY(${50 * (1 - inn)}px)`;
-  layer(campus, 1 - span(k, .25, .85)); campus.style.transform = `scale(${1 + k * .12})`;
+  /* El campus queda suave detrás del texto; el sello sale de la foto y termina detrás del retrato. */
+  const small = innerWidth <= 900, go = span(k, .15, .95);
+  layer(campus, lerp(1, small ? .12 : .5, span(k, .25, .85))); campus.style.transform = `scale(${1 + k * .12})`;
+  campus.style.setProperty("--m", 1 - span(k, .2, .6));
+  const W = campus.offsetWidth, H = campus.offsetHeight, c = Math.max(W / 1920, H / 1080), d = seal.offsetWidth;
+  const px = campus.offsetLeft + (W - 1920 * c) * (small ? .83 : .5) + 1503 * c, py = campus.offsetTop + (H - 1080 * c) / 2 + 187 * c;
+  const size = lerp(362 * c, gh * (small ? .8 : .92), go);
+  layer(seal, span(k, .12, .4) * (small ? .5 : .75));
+  seal.style.transform = `translate(${lerp(px, bx, go) - d / 2}px,${lerp(py, by + gh * .03, go) - d / 2}px) scale(${size / d})`;
 }
 const marks = ["inicio", "sobre", "proyectos", "habilidades", "video", "contacto"].map(id => document.getElementById(id));
 function drawNav() {
