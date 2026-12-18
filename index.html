@@ -85,7 +85,10 @@
 
 <section class="video" id="video"><div class="wrap">
   <h2 class="title" data-t="videoTitle"></h2><p class="lead" data-t="videoLead"></p>
-  <div class="clips" id="clips"></div>
+  <div class="reel">
+    <div class="screen" id="screen"><video id="reel" muted playsinline preload="none"></video></div>
+    <div class="reel-side"><ol id="clips"></ol><button class="btn line" id="reelBtn" type="button"></button></div>
+  </div>
 </div></section>
 
 <section class="more" id="mas"><div class="wrap">

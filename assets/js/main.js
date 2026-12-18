@@ -117,6 +117,31 @@ const seeVideo = new IntersectionObserver(es => es.forEach(({ target: v, isInter
   if (!isIntersecting) v.pause(); else if (!still && !v.dataset.stop) v.play().catch(() => {});
 }), { threshold: .35 });
 
+/* Videos editados: un solo reproductor; al terminar uno, sigue el próximo. */
+const reel = $("#reel"), reelBtn = $("#reelBtn");
+let clip = 0;
+const reelText = () => reelBtn.textContent = reel.paused ? "▶ " + t(T.play) : "❚❚ " + t(T.pause);
+function drawClips() {
+  $("#clips").innerHTML = CLIPS.map(([f, a, b], i) => `<li><button type="button" data-i="${i}" aria-current="${i === clip}"><img src="assets/video/${f}.jpg" alt="" loading="lazy"><span><b>${esc(t(a))}</b>${esc(t(b))}</span><i></i></button></li>`).join("");
+  reel.setAttribute("aria-label", t(CLIPS[clip][1]));
+  reelText();
+}
+function setClip(i, play) {
+  clip = i;
+  const f = "assets/video/" + CLIPS[i][0];
+  reel.poster = f + ".jpg"; reel.src = f + ".mp4";
+  $("#screen").style.setProperty("--p", `url("${new URL(f + ".jpg", document.baseURI)}")`);
+  $$("#clips button").forEach((b, k) => { b.setAttribute("aria-current", k === i); b.lastElementChild.style.transform = ""; });
+  reel.setAttribute("aria-label", t(CLIPS[i][1]));
+  if (play) { reel.dataset.stop = ""; reel.play().catch(() => {}); }
+}
+$("#clips").onclick = e => { const b = e.target.closest("button"); if (!b) return; setClip(+b.dataset.i, true); if ($("#screen").getBoundingClientRect().top < 0) $("#screen").scrollIntoView({ block: "start" }); };
+reelBtn.onclick = () => { if (reel.paused) { reel.dataset.stop = ""; reel.play(); } else { reel.dataset.stop = "1"; reel.pause(); } };
+reel.onplay = reel.onpause = reelText;
+reel.onended = () => setClip((clip + 1) % CLIPS.length, true);
+reel.ontimeupdate = () => { const i = $(`#clips [data-i="${clip}"] i`); if (i && reel.duration) i.style.transform = `scaleX(${reel.currentTime / reel.duration})`; };
+setClip(0, false); seeVideo.observe(reel);
+
 function render() {
   document.documentElement.lang = L ? "en" : "es";
   $$("[data-t]").forEach(e => e.textContent = t(T[e.dataset.t]));
@@ -133,13 +158,13 @@ function render() {
   $("#live").innerHTML = PROJECTS.filter(p => p.state === "live").map(card).join("");
   $("#also").innerHTML = PROJECTS.filter(p => p.state !== "live").map(card).join("");
 
-  $("#clips").innerHTML = CLIPS.map(([f, r, c]) => `<figure><div class="shot">${videoTag("assets/video/" + f, r)}</div><figcaption>${esc(t(c))}</figcaption></figure>`).join("");
+  drawClips();
   $("#moreList").innerHTML = MORE.map(([a, b, u]) => `<li><h3>${esc(t(a))}</h3><p>${esc(t(b))}</p>${u ? `<a href="${u}" target="_blank" rel="noopener">GitHub</a>` : ""}</li>`).join("");
 
   $("#ring").innerHTML = PROJECTS.map(p => `<a class="card" href="#${p.id}" draggable="false" tabindex="-1" style="background:${p.bg};color:${p.ink}">${p.thumb ? `<img src="${p.thumb}" alt="${esc(t(p.name))}" draggable="false">` : `<b>${esc(t(p.name))}</b>`}<i></i></a>`).join("");
   cards = $$(".card"); front = -1;
 
-  $$("main video").forEach(v => {
+  $$(".shot video").forEach(v => {
     const b = v.nextElementSibling;
     b.onclick = () => { if (v.paused) { delete v.dataset.stop; v.play(); } else { v.dataset.stop = 1; v.pause(); } };
     v.onplay = () => b.textContent = t(T.pause);

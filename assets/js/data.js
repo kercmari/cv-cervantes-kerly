@@ -24,7 +24,7 @@ const T = {
   deskAlt:["Kerly Cervantes trabajando en su laptop en un escritorio blanco","Kerly Cervantes working on a laptop at a white desk"],
   problem:["El problema","The problem"], solved:["Lo que resolví","What I solved"],
   videoTitle:["También edito lo que construyo","I also edit what I build"],
-  videoLead:["Programé mi propio set de grabación, con subtítulos, animaciones y doblaje. Estos clips salieron de ahí.","I coded my own recording studio, with captions, animation and dubbing. These clips came out of it."],
+  videoLead:["Programé mi propio set de grabación, con subtítulos, animaciones y doblaje. Elige un video.","I coded my own recording studio, with captions, animation and dubbing. Pick a video."],
   moreTitle:["Más cosas que he construido","More things I've built"],
   contactTitle:["¿Qué proceso quieres resolver?","Which process do you want to fix?"],
   contactText:["Cuéntame qué hace hoy tu equipo a mano. Trabajo en remoto desde Guayaquil.","Tell me what your team still does by hand. I work remotely from Guayaquil."],
@@ -209,11 +209,12 @@ const PIPE = [
   [["Habla","Speak"],"Kokoro",["Sale por un micrófono virtual a la reunión","Goes out to the meeting via a virtual microphone"]]
 ];
 
+/* [archivo, título, qué tiene] */
 const CLIPS = [
-  ["deed-xray","1/1",["Animación que explica la idea de Deed en 12 segundos","Animation explaining Deed in 12 seconds"]],
-  ["votar-deed","9/16",["Tutorial animado con subtítulos en dos idiomas","Animated tutorial with captions in two languages"]],
-  ["tutorial-x","9/16",["Guía paso a paso sobre pantalla de celular","Step-by-step guide on a phone screen"]],
-  ["deed-historia","9/16",["Historia animada, versión en inglés","Animated story, English version"]]
+  ["deed-xray",["Explicar una idea en 12 segundos","Explaining an idea in 12 seconds"],["Animación con texto y formas","Animation with text and shapes"]],
+  ["votar-deed",["Cómo votar, en 4 pasos","How to vote, in 4 steps"],["Tutorial con subtítulos animados","Tutorial with animated captions"]],
+  ["tutorial-x",["Cómo crear una cuenta en X","How to create an X account"],["Pasos marcados sobre la pantalla del celular","Steps highlighted on the phone screen"]],
+  ["deed-historia",["La historia detrás de Deed","The story behind Deed"],["Personajes animados, versión en inglés","Animated characters, English version"]]
 ];
 
 const MORE = [
