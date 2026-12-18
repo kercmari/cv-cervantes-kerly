@@ -2,6 +2,8 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* Celular: los proyectos son módulos que se abren en una ficha, en vez de anillo y lista larga. */
+const phone = matchMedia("(max-width:679px)");
 let store = {}; try { store = localStorage; } catch {}
 let L = store.lang === "en" || (!store.lang && !navigator.language.startsWith("es")) ? 1 : 0;
 const t = v => Array.isArray(v) ? v[L] : v;
@@ -114,6 +116,33 @@ addEventListener("click", e => {
 });
 player.addEventListener("close", () => { pv.pause(); pv.removeAttribute("src"); pv.load(); });
 
+/* Ficha del proyecto: mueve la tarjeta real a la ventana y la devuelve a su lugar al cerrar. */
+const sheet = $("#sheet"), slot = document.createComment("");
+let shown = -1;
+function putBack() { if (slot.parentNode) slot.replaceWith($("#sheetBody").firstElementChild); }
+function openSheet(i) {
+  putBack();
+  shown = (i + N) % N;
+  const el = document.getElementById(PROJECTS[shown].id);
+  el.before(slot); $("#sheetBody").append(el);
+  $("#sheetNo").textContent = `${shown + 1} ${t(T.of)} ${N}`;
+  if (!sheet.open) sheet.showModal();
+  $("#sheetBody").scrollTop = 0;
+}
+$("#sPrev").onclick = () => openSheet(shown - 1);
+$("#sNext").onclick = () => openSheet(shown + 1);
+$("#sClose").onclick = () => sheet.close();
+sheet.addEventListener("click", e => { if (e.target === sheet) sheet.close(); });
+sheet.addEventListener("close", putBack);
+addEventListener("click", e => {
+  const a = phone.matches && e.target.closest?.('a[href^="#"]');
+  if (!a) return;
+  const id = a.hash.slice(1), i = PROJECTS.findIndex(p => p.id === id);
+  if (i >= 0) { e.preventDefault(); openSheet(i); }
+  else if (id === "demos") { e.preventDefault(); $("#proyectos").scrollIntoView(); }
+});
+phone.addEventListener("change", () => { sheet.close(); putBack(); render(); if (inView && !still) requestAnimationFrame(loop); });
+
 $("#form").onsubmit = e => {
   e.preventDefault();
   const n = $("#fname").value.trim(), m = $("#fmsg").value.trim();
@@ -167,7 +196,11 @@ function render() {
   $("#also").innerHTML = PROJECTS.filter(p => p.state !== "live").map(card).join("");
 
   drawClips();
-  $("#moreList").innerHTML = MORE.map(([a, b, u]) => `<li><h3>${esc(t(a))}</h3><p>${esc(t(b))}</p>${u ? `<a href="${u}" target="_blank" rel="noopener">GitHub</a>` : ""}</li>`).join("");
+  $("#moreList").innerHTML = MORE.map(([a, b, u]) => {
+    const body = `<p>${esc(t(b))}</p>${u ? `<a href="${u}" target="_blank" rel="noopener">GitHub</a>` : ""}`;
+    return phone.matches ? `<li><details name="mas"><summary><h3>${esc(t(a))}</h3></summary>${body}</details></li>` : `<li><h3>${esc(t(a))}</h3>${body}</li>`;
+  }).join("");
+  $("#mods").innerHTML = PROJECTS.map(p => `<li><a class="mod" href="#${p.id}" role="button" aria-haspopup="dialog"><span class="mod-pic" style="background:${p.bg};color:${p.accent}">${p.thumb ? `<img src="${p.thumb}" alt="" loading="lazy">` : `<b aria-hidden="true">${p.mini}</b>`}</span><span class="mod-txt"><b>${esc(t(p.name))}</b><small class="is-${p.state}">${esc(t(STATES[p.state][0]))}</small></span></a></li>`).join("");
 
   $("#ring").innerHTML = PROJECTS.map(p => `<a class="card" href="#${p.id}" draggable="false" tabindex="-1" style="background:${p.bg};color:${p.ink}">${p.thumb ? `<img src="${p.thumb}" alt="${esc(t(p.name))}" draggable="false">` : `<b>${esc(t(p.name))}</b>`}<i></i></a>`).join("");
   cards = $$(".card"); front = -1;
@@ -218,7 +251,7 @@ stage.addEventListener("click", e => { if (moved > 8) { e.preventDefault(); e.st
 const seeHero = new IntersectionObserver(([e]) => { const was = inView; inView = e.isIntersecting; if (inView && !was && !still) requestAnimationFrame(loop); });
 seeHero.observe($(".orbit"));
 function loop(now) {
-  if (!inView) { last = 0; return; }
+  if (!inView || phone.matches) { last = 0; return; }
   const dt = Math.min(50, last ? now - last : 16); last = now;
   if (drag === null && now > hold) target -= dt * .00016;
   angle += (target - angle) * (1 - Math.exp(-dt / 140));
@@ -227,5 +260,8 @@ function loop(now) {
 
 $(".lang").onclick = e => { const v = e.target.dataset.l; if (v === undefined) return; L = +v; try { localStorage.lang = L ? "en" : "es"; } catch {} render(); };
 render();
-if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+const start = PROJECTS.findIndex(p => "#" + p.id === location.hash);
+if (phone.matches && start >= 0) { $("#proyectos").scrollIntoView(); openSheet(start); }
+else if (phone.matches && location.hash === "#demos") $("#proyectos").scrollIntoView();
+else if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
