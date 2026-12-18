@@ -1,3 +1,7 @@
+@font-face{font-family:"Open Sans";font-weight:400 700;font-display:swap;src:url(../fonts/opensans.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(../fonts/poppins-500.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(../fonts/poppins-600.woff2) format("woff2")}
+@font-face{font-family:Raleway;font-weight:700 800;font-display:swap;src:url(../fonts/raleway.woff2) format("woff2")}
 :root{--violet:#6958ce;--deep:#3f3192;--ink:#2d353d;--grey:#45505b;--pale:#f6f5fb;--amber:#f5b335;--disp:Raleway,"Trebuchet MS",sans-serif;--pop:Poppins,system-ui,sans-serif;--l:calc(100px + 2.5vw);--r:max(4vw,20px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -202,7 +206,7 @@ footer{background:var(--pale);text-align:center;padding:44px 20px 36px}footer b{
 @media(prefers-reduced-motion:reduce){#sheet[open]{animation:none}.mod{transition:none}}
 
 /* Resalta la figura (sombra oscura, sin filo claro), la luz de fondo y la tarjeta del frente. */
-.figure{filter:drop-shadow(0 12px 22px #1a065e8c)}
+.figure{height:93.19%;bottom:-0.60%}@media(max-width:900px){.figure{height:101.86%;bottom:-0.93%}}
 .orbit{background:radial-gradient(ellipse 30% 56% at 73% 44%,#b9adff,#8f7fe8 46%,var(--violet) 100%),var(--violet)}
 @media(max-width:900px){.orbit{background:radial-gradient(ellipse 62% 40% at 50% 60%,#b0a3fb,#8676e0 50%,var(--violet) 100%),var(--violet)}}
 @media(max-width:679px){.orbit{background:var(--violet)}}

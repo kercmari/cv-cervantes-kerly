@@ -10,7 +10,7 @@ const t = v => Array.isArray(v) ? v[L] : v;
 const N = PROJECTS.length, STEP = 2 * Math.PI / N;
 let area = 0, front = -1, angle = 0, target = 0, cards = [];
 
-const videoTag = (base, ratio) => `<video src="${base}.mp4" poster="${base}.jpg" style="aspect-ratio:${ratio}" muted loop playsinline preload="none"></video><button class="toggle" type="button" aria-label="${t(T.play)}">▶</button>`;
+const videoTag = (base, ratio) => `<video src="${base}.mp4" data-poster="${base}.jpg" style="aspect-ratio:${ratio}" muted loop playsinline preload="none"></video><button class="toggle" type="button" aria-label="${t(T.play)}">▶</button>`;
 
 function media(p) {
   if (p.chat) return `<div class="shot phone">${videoTag("assets/video/hunter-demo", "540/1092")}</div>`;
@@ -99,11 +99,14 @@ function drawScene() {
   seal.style.transform = `translate(${lerp(px, bx, go) - d / 2}px,${lerp(py, by + gh * (small ? .06 : .03), go) - d / 2}px) scale(${size / d})`;
 }
 const marks = ["inicio", "sobre", "proyectos", "habilidades", "video", "contacto"].map(id => document.getElementById(id));
+let lit = -1;
 function drawNav() {
   let on = 0; marks.forEach((m, i) => { if (m.getBoundingClientRect().top < innerHeight * .4) on = i; });
+  if (on === lit) return; lit = on;
   $$("#side a").forEach((a, i) => { a.classList.toggle("on", i === on); i === on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); });
 }
-addEventListener("scroll", () => { drawScene(); drawNav(); }, { passive: true });
+let queued = false;
+addEventListener("scroll", () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; drawScene(); drawNav(); }); }, { passive: true });
 addEventListener("resize", () => { drawScene.done = false; drawScene(); });
 addEventListener("load", () => { drawScene.done = false; drawScene(); });
 
@@ -143,11 +146,23 @@ addEventListener("click", e => {
 });
 phone.addEventListener("change", () => { sheet.close(); putBack(); render(); if (inView && !still) requestAnimationFrame(loop); });
 
+/* Al acercarse a un enlace externo se abre la conexión, para que el demo cargue antes. */
+const warm = new Set();
+for (const ev of ["pointerover", "touchstart", "focusin"]) addEventListener(ev, e => {
+  const a = e.target.closest?.('a[href^="http"]');
+  if (!a || warm.has(a.origin)) return;
+  warm.add(a.origin);
+  document.head.append(Object.assign(document.createElement("link"), { rel: "preconnect", href: a.origin }));
+}, { passive: true });
+
 $("#form").onsubmit = e => {
   e.preventDefault();
   const n = $("#fname").value.trim(), m = $("#fmsg").value.trim();
   open("https://wa.me/593962206252?text=" + encodeURIComponent(L ? `Hi Kerly, I'm ${n}. ${m}` : `Hola Kerly, soy ${n}. ${m}`), "_blank", "noopener");
 };
+
+/* Las portadas de los videos se piden poco antes de verse. */
+const near = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => { if (isIntersecting) { v.poster = v.dataset.poster; near.unobserve(v); } }), { rootMargin: "900px" });
 
 /* Videos: se reproducen solos al verse, salvo si la persona los pausó o pidió menos movimiento. */
 const seeVideo = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => {
@@ -202,7 +217,7 @@ function render() {
   }).join("");
   $("#mods").innerHTML = PROJECTS.map(p => `<li><a class="mod" href="#${p.id}" role="button" aria-haspopup="dialog"><span class="mod-pic" style="background:${p.bg};color:${p.accent}">${p.thumb ? `<img src="${p.thumb}" alt="" loading="lazy">` : `<b aria-hidden="true">${p.mini}</b>`}</span><span class="mod-txt"><b>${esc(t(p.name))}</b><small class="is-${p.state}">${esc(t(STATES[p.state][0]))}</small></span></a></li>`).join("");
 
-  $("#ring").innerHTML = PROJECTS.map(p => `<a class="card" href="#${p.id}" draggable="false" tabindex="-1" style="background:${p.bg};color:${p.ink}">${p.thumb ? `<img src="${p.thumb}" alt="${esc(t(p.name))}" draggable="false">` : `<b>${esc(t(p.name))}</b>`}<i></i></a>`).join("");
+  $("#ring").innerHTML = phone.matches ? "" : PROJECTS.map(p => `<a class="card" href="#${p.id}" draggable="false" tabindex="-1" style="background:${p.bg};color:${p.ink}">${p.thumb ? `<img src="${p.thumb}" alt="${esc(t(p.name))}" draggable="false" loading="lazy" decoding="async">` : `<b>${esc(t(p.name))}</b>`}<i></i></a>`).join("");
   cards = $$(".card"); front = -1;
 
   $$(".shot video").forEach(v => {
@@ -210,7 +225,7 @@ function render() {
     b.onclick = () => { if (v.paused) { delete v.dataset.stop; v.play(); } else { v.dataset.stop = 1; v.pause(); } };
     v.onplay = () => { b.textContent = "❚❚"; b.setAttribute("aria-label", t(T.pause)); };
     v.onpause = () => { b.textContent = "▶"; b.setAttribute("aria-label", t(T.play)); };
-    seeVideo.observe(v);
+    seeVideo.observe(v); near.observe(v);
   });
   place(); drawScene.done = false; drawScene(); drawNav();
 }
