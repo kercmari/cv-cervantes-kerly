@@ -191,6 +191,16 @@ addEventListener("click", e => {
   if (a.hostname === "wa.me") return track("contacto-whatsapp-icono", "Clic en el ícono de WhatsApp");
   if (/^https?:$/.test(a.protocol) && a.hostname !== location.hostname) track("enlace-" + a.hostname.replace("www.", ""), "Enlace a " + a.hostname);
 }, true);
+/* Una vez por visita: en qué idioma se abrió y desde qué zona (ej. idioma-es/America/Guayaquil). Espera a que cargue el contador. */
+let tries = 0;
+const langTimer = setInterval(() => {
+  if (++tries > 20) return clearInterval(langTimer);
+  if (!window.goatcounter?.count) return;
+  clearInterval(langTimer);
+  try { if (sessionStorage.seen) return; sessionStorage.seen = 1; } catch {}
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "sin-zona";
+  track(`idioma-${L ? "en" : "es"}/${zone}`, `Abrió en ${L ? "inglés" : "español"} desde ${zone.split("/").pop().replace(/_/g, " ")}`);
+}, 700);
 addEventListener("toggle", e => { const c = e.target.open && e.target.closest?.(".item"); if (c) track("detalle-" + c.id, "Abrió «Cómo lo resolví»: " + c.id); }, true);
 
 /* Contacto: el tema escribe el mensaje; si la persona ya escribió algo propio, no se borra. */
@@ -329,7 +339,7 @@ function loop(now) {
   place(); requestAnimationFrame(loop);
 }
 
-$(".lang").onclick = e => { const v = e.target.dataset.l; if (v === undefined) return; L = +v; try { localStorage.lang = L ? "en" : "es"; } catch {} render(); };
+$(".lang").onclick = e => { const v = e.target.dataset.l; if (v === undefined) return; if (+v !== L) track("idioma-cambio-" + (+v ? "en" : "es"), "Cambió a " + (+v ? "inglés" : "español")); L = +v; try { localStorage.lang = L ? "en" : "es"; } catch {} render(); };
 render();
 const start = PROJECTS.findIndex(p => "#" + p.id === location.hash);
 if (phone.matches && start >= 0) { $("#proyectos").scrollIntoView(); openSheet(start); }

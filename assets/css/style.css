@@ -241,3 +241,17 @@ footer{background:var(--pale);text-align:center;padding:44px 20px 36px}footer b{
 
 /* Celular: el retrato empieza siempre debajo del texto. */
 @media(max-width:679px) and (min-height:761px){.face{--f:min(39svh,calc(100svh - 536px));height:var(--f);margin-left:calc(-.48*var(--f))}}
+
+/* Ajustes probados con el motor de Safari en tamaños de iPhone. */
+#sheetNo:focus{outline:none}
+@media(max-width:679px){.full{height:calc(100svh - 442px)}}
+@media(max-width:679px) and (max-height:760px){.full{height:calc(100svh - 352px)}.face{--f:min(38svh,calc(100svh - 382px));height:var(--f);margin-left:calc(-.48*var(--f))}}
+@media(max-width:679px) and (max-height:640px){.contact>img{display:none}}
+/* Teléfono acostado: texto a la izquierda y figura a la derecha. */
+@media(max-width:900px) and (max-height:500px) and (orientation:landscape){
+  .pin{min-height:0}.hello{top:16px}h1{font-size:40px}.typed{margin:6px 0 0}
+  .full{left:60%;height:calc(100svh - 68px);min-height:0;bottom:60px}
+  .about{top:14px;right:42%}.about h2{font-size:23px;max-width:none;margin-bottom:8px}dl{gap:4px}dt{font-size:16px}dd{font-size:14px;line-height:1.25}
+  .face{--f:calc(100svh - 76px);left:78%;height:var(--f);margin-left:calc(-.48*var(--f))}
+  .stage{flex-basis:420px}
+}
