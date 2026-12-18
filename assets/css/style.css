@@ -22,7 +22,7 @@ section{padding-left:var(--l);padding-right:var(--r)}.wrap{max-width:1180px;marg
 .side{position:fixed;left:16px;top:50%;translate:0 -50%;z-index:60;display:grid;gap:8px;justify-items:start}
 .side a{display:flex;align-items:center;height:54px;min-width:54px;padding:0 17px;border-radius:50px;background:#f0eff5;color:var(--grey);text-decoration:none;transition:background .25s,color .25s}
 .side span{max-width:0;overflow:hidden;white-space:nowrap;font-size:15px;transition:max-width .3s,padding .3s}
-.side a:hover span,.side a:focus-visible span{max-width:140px;padding-left:9px}.side a:hover,.side a.on{background:var(--violet);color:#fff}.side a.on{box-shadow:0 0 0 2px #fff}
+.side a:hover span,.side a:focus-visible span{max-width:140px;padding-left:9px}.side a.on{background:var(--violet);color:#fff}@media(hover:hover){.side a:hover{background:var(--violet);color:#fff}}.side a.on{box-shadow:0 0 0 2px #fff}
 .lang{position:fixed;right:24px;top:18px;z-index:60;display:flex;padding:4px;border-radius:99px;background:var(--violet);box-shadow:0 0 0 2px #fff}
 .lang button{border:0;background:none;color:#fff;border-radius:99px;min-width:46px;min-height:36px;font-weight:700;font-size:14px}.lang .on{background:#fff;color:var(--deep)}
 
@@ -227,3 +227,14 @@ footer{background:var(--pale);text-align:center;padding:44px 20px 36px}footer b{
 @media(max-width:679px){.contact>img{height:40vw;object-position:50% 0}.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.topics button{padding:0 6px}.contact-card{padding:22px 20px 40px}.contact-card h2{font-size:26px}}
 /* El nombre del proyecto va en amarillo para separarse del título blanco. */
 .ring-name{color:#ffd56b;font-size:clamp(30px,2.9vw,46px);transition:color .2s}.ring-name:hover{color:#ffe6a3}
+
+/* Habilidades: cada área con su ícono. En celular, seis cuadros y un panel que caben juntos en la pantalla. */
+.tabs button{display:inline-flex;align-items:center;gap:9px}.tabs svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:679px){
+  .skills{padding-top:18px}.skills .title{padding-bottom:12px}.skills .lead{display:none}
+  .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:15px}
+  .tabs button{flex-direction:column;justify-content:center;gap:3px;min-height:66px;padding:6px 4px;border-radius:16px;font-size:14px;line-height:1.15}.tabs svg{width:24px;height:24px}
+  .panel{display:flex;flex-direction:column;justify-content:center;gap:13px;margin-top:10px;padding:17px 16px 8px;border-radius:18px;min-height:284px}
+  .panel>p{font-size:18px;line-height:1.28}.tools{gap:6px}.tools li{padding:3px 11px;font-size:14.5px}
+  .seen{padding-top:4px;gap:0 14px;font-size:15.5px}.seen a{padding:9px 0}
+}

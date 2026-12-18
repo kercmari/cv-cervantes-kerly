@@ -42,14 +42,23 @@ function card(p, i) {
     <ul class="tech">${p.tech.map(x => `<li>${esc(x)}</li>`).join("")}</ul></details></div></article>`;
 }
 
+/* Un ícono por área, en el mismo orden de SKILLS. */
+const AREA = [
+  "M20 12a7 7 0 0 1-7 7H4l2-3a7 7 0 0 1-1-4 7 7 0 0 1 7-7M18 2l.9 2.6L21.500 5.500l-2.600.900L18 9l-.900-2.600L14.500 5.500l2.600-.900zM9.500 12h.01M13.500 12h.01",
+  "M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01M12 7h5M12 17h5",
+  "M3 4h18v16H3zM3 9h18M9 9v11",
+  "M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0",
+  "M7 18a4.500 4.500 0 0 1-.500-9 6 6 0 0 1 11.500 1.500A3.800 3.800 0 0 1 17.500 18M12 21v-8M9 15.500l3-3 3 3",
+  "M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3"
+];
 /* Habilidades: cada área enlaza a los proyectos donde se ve. */
 function drawSkills() {
-  $("#tabs").innerHTML = SKILLS.map(([a], i) => `<button type="button" role="tab" id="tab${i}" aria-controls="panel" aria-selected="${i === area}" tabindex="${i === area ? 0 : -1}">${esc(t(a))}</button>`).join("");
+  $("#tabs").innerHTML = SKILLS.map(([a], i) => `<button type="button" role="tab" id="tab${i}" aria-controls="panel" aria-selected="${i === area}" tabindex="${i === area ? 0 : -1}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${AREA[i]}"/></svg><span>${esc(t(a))}</span></button>`).join("");
   const [, what, tools, ids] = SKILLS[area];
   $("#panel").setAttribute("aria-labelledby", "tab" + area);
   $("#panel").innerHTML = `<p>${esc(t(what))}</p><ul class="tools">${tools.map(x => `<li>${esc(x)}</li>`).join("")}</ul><div class="seen"><span>${esc(t(T.seen))}</span>${ids.map(id => `<a href="#${id}">${esc(t(PROJECTS.find(p => p.id === id).name))}</a>`).join("")}</div>`;
 }
-$("#tabs").onclick = e => { const i = $$("#tabs button").indexOf(e.target); if (i >= 0) { area = i; drawSkills(); $("#tab" + i).focus(); } };
+$("#tabs").onclick = e => { const i = $$("#tabs button").indexOf(e.target.closest("button")); if (i >= 0) { area = i; drawSkills(); $("#tab" + i).focus(); } };
 $("#tabs").onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { area = (area + d + SKILLS.length) % SKILLS.length; drawSkills(); $("#tab" + area).focus(); } };
 
 /* El cargo se escribe solo, como en la primera versión del sitio. */
