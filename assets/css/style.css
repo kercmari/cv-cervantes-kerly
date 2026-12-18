@@ -326,3 +326,6 @@ details{width:100%;margin-top:14px;border-top:1px solid #ddd8ef}summary{cursor:p
   .about,.orbit-copy{left:calc(var(--l)/1.8)}.about{width:620px}.orbit-copy{width:min(calc(34vw/1.8),470px)}
   .contact-card{right:calc(var(--r)/1.8)}.card{width:450px}.verse{font-size:1.6vw}
 }
+
+/* Enlace a cada certificado. */
+.study .cert{display:table;padding:9px 0;font-weight:700;color:var(--violet);text-underline-offset:4px}.study .cert:hover{color:var(--deep)}

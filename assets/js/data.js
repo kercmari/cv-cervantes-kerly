@@ -66,8 +66,8 @@ const PRO = [
 
 const STUDY = [
   [["Ingeniería en Telemática","Telematics Engineering"],["ESPOL, 2017 a 2022","ESPOL, 2017 to 2022"]],
-  [["Full Stack Developer","Full Stack Developer"],["ESPOL, 2024","ESPOL, 2024"]],
-  [["FullStack Web Dev","FullStack Web Dev"],["HackWomen México, 2024","HackWomen Mexico, 2024"]],
+  [["Full Stack Developer","Full Stack Developer"],["ESPOL, 2024","ESPOL, 2024"],"https://drive.google.com/file/d/1FFbBsAE388wBJtoXONL6Y8CJ7nNY5-rn/view",["Ver certificado","View certificate"]],
+  [["FullStack Web Dev","FullStack Web Dev"],["HackWomen México, 2024","HackWomen Mexico, 2024"],"https://drive.google.com/file/d/1uywuSpX1_7fgN1JygbcsrB0skBrDov2e/view",["Ver reconocimiento","View award"]],
   [["ISO/IEC 27000, seguridad de la información","ISO/IEC 27000, information security"],["SGS, en curso","SGS, in progress"]]
 ];
 

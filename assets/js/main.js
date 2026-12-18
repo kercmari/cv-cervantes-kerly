@@ -270,7 +270,7 @@ function render() {
   $$(".lang button").forEach(b => { b.classList.toggle("on", +b.dataset.l === L); b.setAttribute("aria-pressed", +b.dataset.l === L); });
   $("#facts").innerHTML = FACTS.map(([a, b]) => `<div><dt>${esc(t(a))}</dt><dd>${esc(t(b))}</dd></div>`).join("");
   $("#proList").innerHTML = PRO.map(([a, b]) => `<li><b>${esc(t(a))}</b>${esc(t(b))}</li>`).join("");
-  $("#studyList").innerHTML = STUDY.map(([a, b]) => `<li><b>${esc(t(a))}</b>${esc(t(b))}</li>`).join("");
+  $("#studyList").innerHTML = STUDY.map(([a, b, url, see]) => `<li><b>${esc(t(a))}</b>${esc(t(b))}${url ? `<a class="cert" href="${url}" target="_blank" rel="noopener" aria-label="${esc(t(see))}: ${esc(t(a))}">${esc(t(see))} <span aria-hidden="true">↗</span></a>` : ""}</li>`).join("");
   $$("[data-ph]").forEach(e => e.placeholder = t(T[e.dataset.ph]));
   drawSkills(); drawTopics(); typeRoles();
   const cv = `CV_Kerly_Cervantes_${L ? "EN" : "ES"}.pdf`;
