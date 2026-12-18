@@ -4,6 +4,8 @@ const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* Celular: los proyectos son módulos que se abren en una ficha, en vez de anillo y lista larga. */
 const phone = matchMedia("(max-width:679px)");
+/* Diseño de una columna: teléfonos, tabletas y iPad grande en vertical (igual que en style.css). */
+const narrow = matchMedia("(max-width:900px),(max-width:1300px) and (orientation:portrait)");
 let store = {}; try { store = localStorage; } catch {}
 /* Idioma inicial: 1) ?lang=es o ?lang=en en el enlace, 2) el que la persona eligió antes, 3) el país según la
    zona horaria (Latinoamérica y España: español; países de habla inglesa: inglés), 4) el idioma del navegador. */
@@ -110,7 +112,7 @@ function drawScene() {
   layer(hello, 1 - out); hello.style.transform = `translateY(${-50 * out}px)`;
   layer(about, inn); about.style.transform = `translateY(${50 * (1 - inn)}px)`;
   /* El campus queda suave detrás del texto; el sello sale de la foto y termina a un costado, cortado por el borde: centrado en la cabeza parecía una aureola. */
-  const small = innerWidth <= 900, go = span(k, .15, .95);
+  const small = narrow.matches, go = span(k, .15, .95);
   layer(campus, lerp(1, small ? .12 : .5, span(k, .25, .85))); campus.style.transform = `scale(${1 + k * .12})`;
   campus.style.setProperty("--m", 1 - span(k, .2, .6));
   const W = campus.offsetWidth, H = campus.offsetHeight, c = Math.max(W / 1920, H / 1080), d = seal.offsetWidth;
@@ -299,7 +301,7 @@ function render() {
 
 /* Anillo 3D: las tarjetas pasan por detrás y por delante de la figura. */
 function place() {
-  const w = innerWidth, R = w > 900 ? Math.min(w * .22, 390) : Math.min(w * .36, 300);
+  const w = innerWidth, R = narrow.matches ? Math.min(w * .36, 300) : Math.min(w * .19, 390);
   cards.forEach((c, i) => {
     const a = i * STEP + angle, z = Math.cos(a), x = Math.sin(a) * R, s = .62 + (z + 1) * .23;
     c.style.transform = `translate(-50%,-50%) translate(${x}px,${z * 78}px) perspective(900px) rotateY(${Math.sin(a) * 38}deg) scale(${s})`;
