@@ -97,15 +97,16 @@ function drawScene() {
   const out = span(k, .05, .35), inn = span(k, .6, .95);
   layer(hello, 1 - out); hello.style.transform = `translateY(${-50 * out}px)`;
   layer(about, inn); about.style.transform = `translateY(${50 * (1 - inn)}px)`;
-  /* El campus queda suave detrás del texto; el sello sale de la foto y termina detrás del retrato. */
+  /* El campus queda suave detrás del texto; el sello sale de la foto y termina a un costado, cortado por el borde: centrado en la cabeza parecía una aureola. */
   const small = innerWidth <= 900, go = span(k, .15, .95);
   layer(campus, lerp(1, small ? .12 : .5, span(k, .25, .85))); campus.style.transform = `scale(${1 + k * .12})`;
   campus.style.setProperty("--m", 1 - span(k, .2, .6));
   const W = campus.offsetWidth, H = campus.offsetHeight, c = Math.max(W / 1920, H / 1080), d = seal.offsetWidth;
   const px = campus.offsetLeft + (W - 1920 * c) * (small ? .83 : .5) + 1503 * c, py = campus.offsetTop + (H - 1080 * c) / 2 + 187 * c;
-  const size = lerp(362 * c, gh * (small ? .74 : .92), go);
-  layer(seal, span(k, .12, .4) * (small ? .5 : .75));
-  seal.style.transform = `translate(${lerp(px, bx, go) - d / 2}px,${lerp(py, by + gh * (small ? .06 : .03), go) - d / 2}px) scale(${size / d})`;
+  const size = lerp(362 * c, small ? Math.min(innerWidth * .74, 420) : innerHeight * .78, go);
+  const ex = innerWidth * (small ? .95 : .985), ey = small ? 150 : innerHeight * .36;
+  layer(seal, span(k, .12, .4) * (small ? .34 : .7));
+  seal.style.transform = `translate(${lerp(px, ex, go) - d / 2}px,${lerp(py, ey, go) - d / 2}px) scale(${size / d})`;
 }
 const marks = ["inicio", "sobre", "proyectos", "habilidades", "video", "contacto"].map(id => document.getElementById(id));
 let lit = -1;

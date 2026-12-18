@@ -197,7 +197,7 @@ footer{background:var(--pale);text-align:center;padding:44px 20px 36px}footer b{
   .mod-txt{padding:11px 13px 13px;line-height:1.3}.mod-txt b{display:block;font:800 17px/1.2 var(--disp);margin-bottom:4px}.mod-txt small{display:flex;align-items:baseline;gap:7px;font-size:14px}
   .mod-txt small::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#b9b4d6}.mod-txt small.is-live::before{background:#17a355}.mod-txt small.is-video::before,.mod-txt small.is-account::before{background:var(--amber)}
   .skills,.video,.more{padding-block:52px}.lead{margin:16px auto 26px;font-size:17px}
-  .pro{margin-top:48px;gap:26px}.pro img{max-height:230px;object-position:50% 22%}.pro li{padding:8px 0}.study{margin-top:40px}
+  .pro{margin-top:48px;gap:26px}.pro img{max-height:250px;object-position:50% 0}.pro li{padding:8px 0}.study{margin-top:40px}
   .screen{height:min(440px,54svh)}#clips{gap:8px}#clips button{padding:7px}#clips img{width:44px;height:52px}
   .more ul{gap:0;margin-top:26px}.more li{border-top:1px solid #ddd8ef;padding:0}.more li:last-child{border-bottom:1px solid #ddd8ef}
   .more details{margin:0;border:0}.more summary{padding:15px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;list-style:none}.more summary::-webkit-details-marker{display:none}.more summary h3{margin:0}
@@ -238,3 +238,6 @@ footer{background:var(--pale);text-align:center;padding:44px 20px 36px}footer b{
   .panel>p{font-size:18px;line-height:1.28}.tools{gap:6px}.tools li{padding:3px 11px;font-size:14.5px}
   .seen{padding-top:4px;gap:0 14px;font-size:15.5px}.seen a{padding:9px 0}
 }
+
+/* Celular: el retrato empieza siempre debajo del texto. */
+@media(max-width:679px) and (min-height:761px){.face{--f:min(39svh,calc(100svh - 536px));height:var(--f);margin-left:calc(-.48*var(--f))}}
