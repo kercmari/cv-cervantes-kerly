@@ -8,7 +8,7 @@ const t = v => Array.isArray(v) ? v[L] : v;
 const N = PROJECTS.length, STEP = 2 * Math.PI / N;
 let area = 0, front = -1, angle = 0, target = 0, cards = [];
 
-const videoTag = (base, ratio) => `<video src="${base}.mp4" poster="${base}.jpg" style="aspect-ratio:${ratio}" muted loop playsinline preload="none"></video><button class="toggle" type="button">${t(T.play)}</button>`;
+const videoTag = (base, ratio) => `<video src="${base}.mp4" poster="${base}.jpg" style="aspect-ratio:${ratio}" muted loop playsinline preload="none"></video><button class="toggle" type="button" aria-label="${t(T.play)}">▶</button>`;
 
 function media(p) {
   if (p.chat) return `<div class="shot phone">${videoTag("assets/video/hunter-demo", "540/1092")}</div>`;
@@ -92,9 +92,9 @@ function drawScene() {
   campus.style.setProperty("--m", 1 - span(k, .2, .6));
   const W = campus.offsetWidth, H = campus.offsetHeight, c = Math.max(W / 1920, H / 1080), d = seal.offsetWidth;
   const px = campus.offsetLeft + (W - 1920 * c) * (small ? .83 : .5) + 1503 * c, py = campus.offsetTop + (H - 1080 * c) / 2 + 187 * c;
-  const size = lerp(362 * c, gh * (small ? .8 : .92), go);
+  const size = lerp(362 * c, gh * (small ? .74 : .92), go);
   layer(seal, span(k, .12, .4) * (small ? .5 : .75));
-  seal.style.transform = `translate(${lerp(px, bx, go) - d / 2}px,${lerp(py, by + gh * .03, go) - d / 2}px) scale(${size / d})`;
+  seal.style.transform = `translate(${lerp(px, bx, go) - d / 2}px,${lerp(py, by + gh * (small ? .06 : .03), go) - d / 2}px) scale(${size / d})`;
 }
 const marks = ["inicio", "sobre", "proyectos", "habilidades", "video", "contacto"].map(id => document.getElementById(id));
 function drawNav() {
@@ -161,7 +161,7 @@ function render() {
   $("#studyList").innerHTML = STUDY.map(([a, b]) => `<li><b>${esc(t(a))}</b>${esc(t(b))}</li>`).join("");
   drawSkills(); typeRoles();
   const cv = `CV_Kerly_Cervantes_${L ? "EN" : "ES"}.pdf`;
-  $("#cv").href = "assets/cv/" + cv; $("#cv").download = cv; $("#cv").hreflang = L ? "en" : "es";
+  $("#cv").href = "assets/cv/" + cv; $("#cv").download = cv; $("#cv").hreflang = L ? "en" : "es"; $("#cv").setAttribute("aria-label", t(T.cv) + " (PDF)"); $("#cv").title = t(T.cv) + " (PDF)";
 
   $("#live").innerHTML = PROJECTS.filter(p => p.state === "live").map(card).join("");
   $("#also").innerHTML = PROJECTS.filter(p => p.state !== "live").map(card).join("");
@@ -175,8 +175,8 @@ function render() {
   $$(".shot video").forEach(v => {
     const b = v.nextElementSibling;
     b.onclick = () => { if (v.paused) { delete v.dataset.stop; v.play(); } else { v.dataset.stop = 1; v.pause(); } };
-    v.onplay = () => b.textContent = t(T.pause);
-    v.onpause = () => b.textContent = t(T.play);
+    v.onplay = () => { b.textContent = "❚❚"; b.setAttribute("aria-label", t(T.pause)); };
+    v.onpause = () => { b.textContent = "▶"; b.setAttribute("aria-label", t(T.play)); };
     seeVideo.observe(v);
   });
   place(); drawScene.done = false; drawScene(); drawNav();
