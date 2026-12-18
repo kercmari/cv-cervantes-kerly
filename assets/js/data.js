@@ -30,7 +30,10 @@ const T = {
   contactTitle:["¿Qué quieres resolver?","What do you want to solve?"],
   contactText:["Toca un tema y el mensaje se escribe solo.","Tap a topic and the message writes itself."], topicsLabel:["Temas","Topics"],
   formName:["Tu nombre","Your name"], formMsg:["Tu mensaje","Your message"], formSend:["Enviar mensaje","Send message"], phMsg:["Escribe tu mensaje","Write your message"], phName:["Tu nombre (opcional)","Your name (optional)"], orMail:["Trabajo en remoto desde Guayaquil. También por correo:","I work remotely from Guayaquil. Also by email:"],
-  verse:["Y todo lo que hagáis, hacedlo de corazón, como para el Señor y no para los hombres. Colosenses 3:23","And whatever you do, do it heartily, as to the Lord and not to men. Colossians 3:23"],
+  verseA:["Y todo lo que hagáis, hacedlo ","And whatever you do, do it "],
+  verseB:["de corazón","heartily"],
+  verseC:[", como para el Señor y no para los hombres.",", as to the Lord and not to men."],
+  verseRef:["Colosenses 3:23","Colossians 3:23"],
   play:["Reproducir","Play"], pause:["Pausar","Pause"],
   sample:["Grabación real en WhatsApp, recortada y con los datos personales tapados. El pago es simulado.","Real WhatsApp recording, trimmed and with personal data hidden. The payment is simulated."],
   behind:["Lo que pasa detrás","What happens behind it"]

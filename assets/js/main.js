@@ -228,6 +228,8 @@ $("#form").onsubmit = e => {
 /* Las portadas de los videos se piden poco antes de verse. */
 const near = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => { if (isIntersecting) { v.poster = v.dataset.poster; near.unobserve(v); } }), { rootMargin: "900px" });
 
+/* La frase de la pared se enciende cuando se ve. */
+new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-on"); o.disconnect(); } }), { threshold: .6 }).observe($(".verse"));
 /* Videos: se reproducen solos al verse, salvo si la persona los pausó o pidió menos movimiento. */
 const seeVideo = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => {
   if (!isIntersecting) v.pause(); else if (!still && !v.dataset.stop) v.play().catch(() => {});
