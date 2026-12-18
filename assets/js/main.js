@@ -1,290 +1,198 @@
-import { datos } from './datos.js'
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let store = {}; try { store = localStorage; } catch {}
+let L = store.lang === "en" || (!store.lang && !navigator.language.startsWith("es")) ? 1 : 0;
+const t = v => Array.isArray(v) ? v[L] : v;
+const N = PROJECTS.length, STEP = 2 * Math.PI / N;
+let area = 0, front = -1, angle = 0, target = 0, cards = [];
 
-const EXPERIENCE_START_DATE = new Date(2021, 4, 1) // May 2021
+const videoTag = (base, ratio) => `<video src="${base}.mp4" poster="${base}.jpg" style="aspect-ratio:${ratio}" muted loop playsinline preload="none"></video><button class="toggle" type="button">${t(T.play)}</button>`;
 
-const select = (el, all = false) => {
-  el = el.trim()
-  return all ? [...document.querySelectorAll(el)] : document.querySelector(el)
+function media(p) {
+  if (p.chat) return `<div class="shot phone">${videoTag("assets/video/hunter-demo", "540/1092")}</div>`;
+  if (p.flow) return `<ol class="flow">${FLOW.map(x => `<li>${esc(t(x))}</li>`).join("")}</ol>`;
+  if (p.pipe) return `<ol class="pipe">${PIPE.map(([a, b, c]) => `<li><b>${esc(t(a))}</b><p>${esc(t(c))}</p><span>${esc(b)}</span></li>`).join("")}</ol>`;
+  const inner = p.media.video ? videoTag(p.media.video, p.ratio) : `<img src="${p.media.img}" style="aspect-ratio:${p.ratio}" loading="lazy" alt="${esc(p.name)}: ${esc(t(p.title))}">`;
+  return `<div class="shot">${inner}</div>`;
 }
 
-const on = (type, el, listener, all = false) => {
-  const selectEl = select(el, all)
-  if (!selectEl) return
-  if (all) selectEl.forEach(e => e.addEventListener(type, listener))
-  else selectEl.addEventListener(type, listener)
+const chip = p => `<span class="chip is-${p.state}">${esc(t(STATES[p.state][0]))}</span>`;
+/* El botón ámbar existe solo si hay algo que probar o ver. */
+function demoBtn(p) {
+  const label = STATES[p.state][1];
+  if (!label) return "";
+  if (p.state === "video") return `<button class="btn demo" type="button" data-play="assets/video/hunter-demo">▶ ${esc(t(label))}</button>`;
+  return `<a class="btn demo" href="${p.demo}" target="_blank" rel="noopener" aria-label="${esc(t(label))}: ${esc(t(p.name))} (${esc(t(T.newTab))})">${esc(t(label))} <span class="arr">↗</span></a>`;
 }
 
-const getExperienceInfo = lang => {
-  const now = new Date()
-  let years = now.getFullYear() - EXPERIENCE_START_DATE.getFullYear()
-  let months = now.getMonth() - EXPERIENCE_START_DATE.getMonth()
-
-  if (now.getDate() < EXPERIENCE_START_DATE.getDate()) months--
-  if (months < 0) {
-    years--
-    months += 12
-  }
-
-  return {
-    years,
-    months,
-    experiencePlus: lang === 'es' ? `+${years} años` : `${years}+ years`,
-    experienceFull:
-      lang === 'es'
-        ? `${years} años${months > 0 ? ` y ${months} meses` : ''}`
-        : `${years} years${months > 0 ? ` and ${months} months` : ''}`
-  }
+function card(p, i) {
+  const cover = p.demo ? `<a class="cover" href="${p.demo}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>` : "";
+  const pic = `<div class="pic">${media(p)}${cover}</div>`;
+  return `<article class="item ${i === 0 || p.wide ? "wide" : ""}" id="${p.id}" style="--b:${p.bg}"><div class="pad">${pic}</div>
+    <div class="txt">${chip(p)}<h3>${esc(t(p.name))}</h3><p class="solves">${esc(t(p.solves))}</p>
+    ${p.tries.length ? `<b class="tl">${esc(t(p.chat ? T.willSee : p.demo ? T.canTry : T.does))}</b><ul class="tries">${p.tries.map(x => `<li>${esc(t(x))}</li>`).join("")}</ul>` : ""}
+    <div class="go">${demoBtn(p)}${p.links.map(([a, u]) => `<a class="link" href="${u}" target="_blank" rel="noopener">${esc(t(a))}</a>`).join("")}</div>
+    <p class="note">${esc(t(p.note))}</p>
+    <details><summary>${esc(t(T.how))}</summary><p class="tag">${esc(t(p.tag))}</p><p>${esc(t(p.problem))}</p><p>${esc(t(p.solved))}</p>
+    ${p.chat ? `<ul class="log">${TOOLS.map(([n, c]) => `<li><code>${n}</code> ${esc(t(c))}</li>`).join("")}</ul>` : ""}
+    <ul class="tech">${p.tech.map(x => `<li>${esc(x)}</li>`).join("")}</ul></details></div></article>`;
 }
 
-const applyDynamicValues = (value, lang) => {
-  if (typeof value !== 'string') return value
-  const experience = getExperienceInfo(lang)
-  return value
-    .replaceAll('{experiencePlus}', experience.experiencePlus)
-    .replaceAll('{experienceFull}', experience.experienceFull)
-    .replaceAll('{experienceYears}', experience.years)
+/* Habilidades: cada área enlaza a los proyectos donde se ve. */
+function drawSkills() {
+  $("#tabs").innerHTML = SKILLS.map(([a], i) => `<button type="button" role="tab" id="tab${i}" aria-controls="panel" aria-selected="${i === area}" tabindex="${i === area ? 0 : -1}">${esc(t(a))}</button>`).join("");
+  const [, what, tools, ids] = SKILLS[area];
+  $("#panel").setAttribute("aria-labelledby", "tab" + area);
+  $("#panel").innerHTML = `<p>${esc(t(what))}</p><ul class="tools">${tools.map(x => `<li>${esc(x)}</li>`).join("")}</ul><div class="seen"><span>${esc(t(T.seen))}</span>${ids.map(id => `<a href="#${id}">${esc(t(PROJECTS.find(p => p.id === id).name))}</a>`).join("")}</div>`;
+}
+$("#tabs").onclick = e => { const i = $$("#tabs button").indexOf(e.target); if (i >= 0) { area = i; drawSkills(); $("#tab" + i).focus(); } };
+$("#tabs").onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { area = (area + d + SKILLS.length) % SKILLS.length; drawSkills(); $("#tab" + area).focus(); } };
+
+/* El cargo se escribe solo, como en la primera versión del sitio. */
+let timer;
+function typeRoles() {
+  clearTimeout(timer);
+  const el = $("#typed"); let i = 0, n = t(ROLES[0]).length, dir = -1;
+  el.textContent = t(ROLES[0]);
+  if (still) return;
+  const tick = () => {
+    const w = t(ROLES[i]); n += dir; el.textContent = w.slice(0, n);
+    let wait = dir > 0 ? 70 : 35;
+    if (dir > 0 && n >= w.length) { dir = -1; wait = 2200; }
+    else if (dir < 0 && n <= 0) { dir = 1; i = (i + 1) % ROLES.length; wait = 250; }
+    timer = setTimeout(tick, wait);
+  };
+  timer = setTimeout(tick, 2500);
 }
 
-const updateTyped = typedElement => {
-  if (!typedElement || !window.Typed) return
-  if (typedElement._typedInstance) typedElement._typedInstance.destroy()
+/* Escena inicial: la figura completa se acerca hasta el retrato mientras se baja. */
+const full = $("#full"), face = $("#face"), hello = $("#hello"), about = $("#about"), campus = $("#campus"), scene = $(".scene");
+const lerp = (a, b, k) => a + (b - a) * k, span = (p, a, b) => Math.max(0, Math.min(1, (p - a) / (b - a)));
+function layer(e, o) { e.style.opacity = o; e.style.visibility = o < .02 ? "hidden" : "visible"; }
+function drawScene() {
+  const p = span(-scene.getBoundingClientRect().top, 0, scene.offsetHeight - innerHeight);
+  if (p >= 1 && drawScene.done) return; drawScene.done = p >= 1;
+  let k = span(p, .12, .66); k = still ? +(k > .5) : k * k * (3 - 2 * k);
+  const fw = full.offsetWidth, fh = full.offsetHeight, gw = face.offsetWidth, gh = face.offsetHeight;
+  const ax = full.offsetLeft - fw / 2 + fw * .575, ay = full.offsetTop + fh * .08;
+  const bx = face.offsetLeft + gw * .55, by = face.offsetTop + gh * .27, S = gh * .545 / (fh * .16);
+  const s = lerp(1, S, k), x = lerp(ax, bx, k), y = lerp(ay, by, k), mix = span(k, .62, .84);
+  full.style.transform = `translate(${x - ax}px,${y - ay}px) scale(${s})`;
+  face.style.transform = `translate(${x - bx}px,${y - by}px) scale(${s / S})`;
+  face.style.maskImage = face.style.webkitMaskImage = k < .99 ? 'linear-gradient(#000 60%,transparent 97%)' : 'none';
+  layer(full, 1 - span(k, .78, .92)); layer(face, mix);
+  const out = span(k, .05, .35), inn = span(k, .6, .95);
+  layer(hello, 1 - out); hello.style.transform = `translateY(${-50 * out}px)`;
+  layer(about, inn); about.style.transform = `translateY(${50 * (1 - inn)}px)`;
+  layer(campus, 1 - span(k, .25, .85)); campus.style.transform = `scale(${1 + k * .12})`;
+}
+const marks = ["inicio", "sobre", "proyectos", "habilidades", "video", "contacto"].map(id => document.getElementById(id));
+function drawNav() {
+  let on = 0; marks.forEach((m, i) => { if (m.getBoundingClientRect().top < innerHeight * .4) on = i; });
+  $$("#side a").forEach((a, i) => { a.classList.toggle("on", i === on); i === on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); });
+}
+addEventListener("scroll", () => { drawScene(); drawNav(); }, { passive: true });
+addEventListener("resize", () => { drawScene.done = false; drawScene(); });
+addEventListener("load", () => { drawScene.done = false; drawScene(); });
 
-  const typedStrings = typedElement.getAttribute('data-typed-items')
-  if (!typedStrings) return
+/* Reproductor: abre el video con controles, se cierra con Esc, con la X o tocando fuera. */
+const player = $("#player"), pv = player.querySelector("video");
+addEventListener("click", e => {
+  const b = e.target.closest?.("[data-play]");
+  if (b) { pv.src = b.dataset.play + ".mp4"; player.showModal(); pv.play().catch(() => {}); }
+  else if (e.target === player || e.target.id === "closeP") player.close();
+});
+player.addEventListener("close", () => { pv.pause(); pv.removeAttribute("src"); pv.load(); });
 
-  typedElement.textContent = ''
-  typedElement._typedInstance = new Typed('.typed', {
-    strings: typedStrings.split(','),
-    loop: true,
-    typeSpeed: 100,
-    backSpeed: 50,
-    backDelay: 2000
-  })
+$("#form").onsubmit = e => {
+  e.preventDefault();
+  const n = $("#fname").value.trim(), m = $("#fmsg").value.trim();
+  open("https://wa.me/593962206252?text=" + encodeURIComponent(L ? `Hi Kerly, I'm ${n}. ${m}` : `Hola Kerly, soy ${n}. ${m}`), "_blank", "noopener");
+};
+
+/* Videos: se reproducen solos al verse, salvo si la persona los pausó o pidió menos movimiento. */
+const seeVideo = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => {
+  if (!isIntersecting) v.pause(); else if (!still && !v.dataset.stop) v.play().catch(() => {});
+}), { threshold: .35 });
+
+function render() {
+  document.documentElement.lang = L ? "en" : "es";
+  $$("[data-t]").forEach(e => e.textContent = t(T[e.dataset.t]));
+  $$("[data-alt]").forEach(e => e.alt = t(T[e.dataset.alt]));
+  $$("[data-aria]").forEach(e => e.setAttribute("aria-label", t(T[e.dataset.aria])));
+  $$(".lang button").forEach(b => { b.classList.toggle("on", +b.dataset.l === L); b.setAttribute("aria-pressed", +b.dataset.l === L); });
+  $("#facts").innerHTML = FACTS.map(([a, b]) => `<div><dt>${esc(t(a))}</dt><dd>${esc(t(b))}</dd></div>`).join("");
+  $("#proList").innerHTML = PRO.map(([a, b]) => `<li><b>${esc(t(a))}</b>${esc(t(b))}</li>`).join("");
+  $("#studyList").innerHTML = STUDY.map(([a, b]) => `<li><b>${esc(t(a))}</b>${esc(t(b))}</li>`).join("");
+  drawSkills(); typeRoles();
+  const cv = `CV_Kerly_Cervantes_${L ? "EN" : "ES"}.pdf`;
+  $("#cv").href = "assets/cv/" + cv; $("#cv").download = cv; $("#cv").hreflang = L ? "en" : "es";
+
+  $("#live").innerHTML = PROJECTS.filter(p => p.state === "live").map(card).join("");
+  $("#also").innerHTML = PROJECTS.filter(p => p.state !== "live").map(card).join("");
+
+  $("#clips").innerHTML = CLIPS.map(([f, r, c]) => `<figure><div class="shot">${videoTag("assets/video/" + f, r)}</div><figcaption>${esc(t(c))}</figcaption></figure>`).join("");
+  $("#moreList").innerHTML = MORE.map(([a, b, u]) => `<li><h3>${esc(t(a))}</h3><p>${esc(t(b))}</p>${u ? `<a href="${u}" target="_blank" rel="noopener">GitHub</a>` : ""}</li>`).join("");
+
+  $("#ring").innerHTML = PROJECTS.map(p => `<a class="card" href="#${p.id}" draggable="false" tabindex="-1" style="background:${p.bg};color:${p.ink}">${p.thumb ? `<img src="${p.thumb}" alt="${esc(t(p.name))}" draggable="false">` : `<b>${esc(t(p.name))}</b>`}<i></i></a>`).join("");
+  cards = $$(".card"); front = -1;
+
+  $$("main video").forEach(v => {
+    const b = v.nextElementSibling;
+    b.onclick = () => { if (v.paused) { delete v.dataset.stop; v.play(); } else { v.dataset.stop = 1; v.pause(); } };
+    v.onplay = () => b.textContent = t(T.pause);
+    v.onpause = () => b.textContent = t(T.play);
+    seeVideo.observe(v);
+  });
+  place(); drawScene.done = false; drawScene(); drawNav();
 }
 
-const crearExperienciaProfesional = ({ title, date, company, location, responsibilities }) => `
-  <div class="resume-item">
-    <h4>${title}</h4>
-    <h5>${date}</h5>
-    <p><em>${company}, ${location}</em></p>
-    <ul>${responsibilities.map(item => `<li>${item}</li>`).join('')}</ul>
-  </div>
-`
-
-const contentUpdate = (lang, data) => {
-  const currLang = data[lang]
-  if (!currLang) return
-
-  document.documentElement.lang = lang
-
-  document.querySelectorAll('.langchange').forEach(selector => {
-    const key = selector.getAttribute('data-key')
-    const value = currLang[key]
-    if (value === undefined) return
-
-    if (key === 'experiences') {
-      const professional = document.getElementById('professional')
-      if (professional) professional.innerHTML = value.map(crearExperienciaProfesional).join('')
-      return
-    }
-
-    const finalValue = applyDynamicValues(value, lang)
-    selector.innerHTML = finalValue
-
-    if (selector.classList.contains('typed')) {
-      selector.setAttribute('data-typed-items', finalValue)
-      updateTyped(selector)
-    }
-  })
-
-  const exp = getExperienceInfo(lang)
-  document.querySelectorAll('[data-dynamic="experience-years"]').forEach(el => {
-    el.setAttribute('data-purecounter-end', exp.years)
-    el.textContent = exp.years
-  })
+/* Anillo 3D: las tarjetas pasan por detrás y por delante de la figura. */
+function place() {
+  const w = innerWidth, R = w > 900 ? Math.min(w * .22, 390) : Math.min(w * .36, 300);
+  cards.forEach((c, i) => {
+    const a = i * STEP + angle, z = Math.cos(a), x = Math.sin(a) * R, s = .62 + (z + 1) * .23;
+    c.style.transform = `translate(-50%,-50%) translate(${x}px,${z * 78}px) perspective(900px) rotateY(${Math.sin(a) * 38}deg) scale(${s})`;
+    c.style.zIndex = z > 0 ? 31 + Math.round(z * 8) : 10 + Math.round(z * 8);
+    c.lastElementChild.style.opacity = z > 0 ? 0 : -z * .55;
+  });
+  const k = ((Math.round(-angle / STEP) % N) + N) % N;
+  if (k === front) return;
+  front = k;
+  const p = PROJECTS[k], n = $("#ringName");
+  n.textContent = t(p.name); n.href = "#" + p.id;
+  $("#ringGo").innerHTML = `${chip(p)}<p>${esc(t(p.solves))}</p>${demoBtn(p) || `<a class="btn ghost" href="#${p.id}">${esc(t(T.how))}</a>`}`;
 }
 
-const changeLang = langVal => {
-  contentUpdate(langVal, datos)
+addEventListener("resize", () => { place(); });
+
+const stage = $("#stage"), fig = $("#figure");
+let drag = null, moved = 0, hold = 0, inView = false, last = 0;
+const snap = () => { target = Math.round(target / STEP) * STEP; hold = performance.now() + 5000; };
+const go = d => { target = (Math.round(target / STEP) + d) * STEP; hold = performance.now() + 7000; if (still) { angle = target; place(); } };
+$("#prev").onclick = () => go(1);
+$("#next").onclick = () => go(-1);
+stage.addEventListener("pointerdown", e => { drag = e.clientX; moved = 0; });
+addEventListener("pointermove", e => {
+  if (drag !== null) { const d = e.clientX - drag; drag = e.clientX; moved += Math.abs(d); target += d * .006; hold = performance.now() + 5000; if (still) { angle = target; place(); } }
+  else if (!still && inView && e.pointerType === "mouse") fig.style.transform = `translateX(${(e.clientX / innerWidth - .5) * -16}px)`;
+});
+for (const ev of ["pointerup", "pointercancel"]) addEventListener(ev, () => { if (drag !== null) { drag = null; snap(); if (still) { angle = target; place(); } } });
+stage.addEventListener("click", e => { if (moved > 8) { e.preventDefault(); e.stopPropagation(); } }, true);
+
+const seeHero = new IntersectionObserver(([e]) => { const was = inView; inView = e.isIntersecting; if (inView && !was && !still) requestAnimationFrame(loop); });
+seeHero.observe($(".orbit"));
+function loop(now) {
+  if (!inView) { last = 0; return; }
+  const dt = Math.min(50, last ? now - last : 16); last = now;
+  if (drag === null && now > hold) target -= dt * .00016;
+  angle += (target - angle) * (1 - Math.exp(-dt / 140));
+  place(); requestAnimationFrame(loop);
 }
 
-window.toggleLanguague = function () {
-  const checkbox = document.getElementById('language-toggle')
-  changeLang(checkbox && !checkbox.checked ? 'es' : 'en')
+$(".lang").onclick = e => { const v = e.target.dataset.l; if (v === undefined) return; L = +v; try { localStorage.lang = L ? "en" : "es"; } catch {} render(); };
+render();
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
-
-function changeSkill () {
-  const skills = {
-    frontend: [
-      { skill: 'React JS', score: '85' },
-      { skill: 'Angular', score: '80' },
-      { skill: 'Vue JS', score: '75' },
-      { skill: 'JavaScript', score: '85' },
-      { skill: 'HTML/CSS', score: '90' },
-      { skill: 'UI Integration', score: '80' }
-    ],
-    backend: [
-      { skill: 'Node.js', score: '85' },
-      { skill: 'Python', score: '80' },
-      { skill: 'PHP/Laravel/Django', score: '75' },
-      { skill: '.NET Core', score: '75' },
-      { skill: 'AWS/Azure Serverless', score: '80' },
-      { skill: 'Docker/Linux', score: '75' },
-      { skill: 'PostgreSQL/MySQL/MongoDB', score: '80' },
-      { skill: 'Redis/Milvus/Spark/MinIO', score: '75' },
-      { skill: 'LLM Automation & Embeddings', score: '80' }
-    ]
-  }
-
-  Object.entries(skills).forEach(([category, items]) => {
-    const cardSkill = document.getElementById(category)
-    if (!cardSkill) return
-    cardSkill.innerHTML = ''
-
-    items.forEach(({ skill, score }) => {
-      const nuevoDiv = document.createElement('div')
-      nuevoDiv.className = 'progress'
-      nuevoDiv.innerHTML = `
-        <span class="skill">${skill} <i class="val">${score}%</i></span>
-        <div class="progress-bar-wrap">
-          <div class="progress-bar" role="progressbar" aria-valuenow="${score}" aria-valuemin="0" aria-valuemax="100"></div>
-        </div>`
-      cardSkill.append(nuevoDiv)
-    })
-  })
-}
-
-function initContactForm () {
-  const form = document.getElementById('contactForm')
-  if (!form) return
-
-  form.addEventListener('submit', function (event) {
-    event.preventDefault()
-
-    const name = document.getElementById('name').value
-    const email = document.getElementById('email').value
-    const subject = document.getElementById('subject').value
-    const message = document.getElementById('message').value
-
-    const body = encodeURIComponent(
-      `Hola, soy ${name}. Mi correo es ${email}.\nAsunto: ${subject}\nMensaje: ${message}`
-    )
-
-    window.location.href = `${this.action}&text=${body}`
-  })
-}
-
-function initTemplateBehaviors () {
-  const navbarlinks = select('#navbar .scrollto', true)
-  const navbarlinksActive = () => {
-    const position = window.scrollY + 200
-    navbarlinks.forEach(navbarlink => {
-      if (!navbarlink.hash) return
-      const section = select(navbarlink.hash)
-      if (!section) return
-      navbarlink.classList.toggle(
-        'active',
-        position >= section.offsetTop && position <= section.offsetTop + section.offsetHeight
-      )
-    })
-  }
-
-  window.addEventListener('load', navbarlinksActive)
-  document.addEventListener('scroll', navbarlinksActive)
-
-  const backtotop = select('.back-to-top')
-  if (backtotop) {
-    const toggleBacktotop = () => backtotop.classList.toggle('active', window.scrollY > 100)
-    window.addEventListener('load', toggleBacktotop)
-    document.addEventListener('scroll', toggleBacktotop)
-  }
-
-  on('click', '.mobile-nav-toggle', function () {
-    select('body').classList.toggle('mobile-nav-active')
-    this.classList.toggle('bi-list')
-    this.classList.toggle('bi-x')
-  })
-
-  on('click', '.scrollto', function (e) {
-    if (!select(this.hash)) return
-    e.preventDefault()
-
-    const body = select('body')
-    if (body.classList.contains('mobile-nav-active')) {
-      body.classList.remove('mobile-nav-active')
-      const navbarToggle = select('.mobile-nav-toggle')
-      navbarToggle.classList.toggle('bi-list')
-      navbarToggle.classList.toggle('bi-x')
-    }
-
-    window.scrollTo({ top: select(this.hash).offsetTop, behavior: 'smooth' })
-  }, true)
-
-  window.addEventListener('load', () => {
-    const preloader = select('#preloader')
-    if (preloader) preloader.remove()
-
-    if (window.location.hash && select(window.location.hash)) {
-      window.scrollTo({ top: select(window.location.hash).offsetTop, behavior: 'smooth' })
-    }
-
-    if (window.AOS) {
-      AOS.init({ duration: 1000, easing: 'ease-in-out', once: true, mirror: false })
-    }
-
-    if (window.PureCounter) new PureCounter()
-  })
-
-  const skilsContent = select('.skills-content')
-  if (skilsContent && window.Waypoint) {
-    new Waypoint({
-      element: skilsContent,
-      offset: '80%',
-      handler: () => {
-        select('.progress .progress-bar', true).forEach(el => {
-          el.style.width = `${el.getAttribute('aria-valuenow')}%`
-        })
-      }
-    })
-  }
-
-  window.addEventListener('load', () => {
-    const portfolioContainer = select('.portfolio-container')
-    if (!portfolioContainer || !window.Isotope) return
-
-    const portfolioIsotope = new Isotope(portfolioContainer, { itemSelector: '.portfolio-item' })
-    const portfolioFilters = select('#portfolio-flters li', true)
-
-    on('click', '#portfolio-flters li', function (e) {
-      e.preventDefault()
-      portfolioFilters.forEach(el => el.classList.remove('filter-active'))
-      this.classList.add('filter-active')
-      portfolioIsotope.arrange({ filter: this.getAttribute('data-filter') })
-      portfolioIsotope.on('arrangeComplete', () => window.AOS && AOS.refresh())
-    }, true)
-  })
-
-  if (window.GLightbox) {
-    GLightbox({ selector: '.portfolio-lightbox' })
-    GLightbox({ selector: '.portfolio-details-lightbox', width: '90%', height: '90vh' })
-  }
-
-  if (window.Swiper) {
-    new Swiper('.portfolio-details-slider', {
-      speed: 400,
-      loop: true,
-      autoplay: { delay: 5000, disableOnInteraction: false },
-      pagination: { el: '.swiper-pagination', type: 'bullets', clickable: true }
-    })
-  }
-}
-
-document.addEventListener('DOMContentLoaded', function () {
-  const checkbox = document.getElementById('language-toggle')
-  if (checkbox) checkbox.checked = true
-  changeSkill()
-  changeLang('en')
-  initContactForm()
-})
-
-initTemplateBehaviors()
