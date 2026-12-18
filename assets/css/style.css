@@ -309,3 +309,20 @@ details{width:100%;margin-top:14px;border-top:1px solid #ddd8ef}summary{cursor:p
   .contact-card{padding-top:9px}.contact-card h2{font-size:23px}.topics{margin:7px 0 8px;gap:6px}
   .contact-card textarea{min-height:48px}.contact-card textarea,.contact-card input{margin-bottom:6px;padding-block:9px}.contact-card .btn.wa{margin-top:2px}
 }
+
+/* Laptop chica o tableta acostada: la figura cede espacio para no tocar el texto. */
+@media(min-width:901px) and (max-width:1250px) and (orientation:landscape){.full{height:min(87svh,58vw)}.face{height:min(84svh,50vw)}.hello{width:38vw}}
+@media(min-width:901px) and (max-width:1300px) and (orientation:portrait){.from{max-width:25em}}
+/* Monitores 2K y 4K: letras, botones y tarjetas crecen en proporción a la foto (mismos cortes en main.js). */
+@media (min-width:2200px) and (min-height:900px){
+  :root{--l:calc(130px + 3vw)}
+  .side,.lang,.typed,.from,.hello .social,.hello .cta,.about,.orbit-copy,.wrap,.contact-card,.ring-ctl{zoom:1.3}
+  .about,.orbit-copy{left:calc(var(--l)/1.3)}.about{width:620px}.orbit-copy{width:min(calc(34vw/1.3),470px)}
+  .contact-card{right:calc(var(--r)/1.3)}.card{width:325px}.verse{font-size:1.6vw}
+}
+@media (min-width:3200px) and (min-height:1200px){
+  :root{--l:calc(180px + 3vw)}
+  .side,.lang,.typed,.from,.hello .social,.hello .cta,.about,.orbit-copy,.wrap,.contact-card,.ring-ctl{zoom:1.8}
+  .about,.orbit-copy{left:calc(var(--l)/1.8)}.about{width:620px}.orbit-copy{width:min(calc(34vw/1.8),470px)}
+  .contact-card{right:calc(var(--r)/1.8)}.card{width:450px}.verse{font-size:1.6vw}
+}

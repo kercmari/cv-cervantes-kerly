@@ -301,10 +301,11 @@ function render() {
 
 /* Anillo 3D: las tarjetas pasan por detrás y por delante de la figura. */
 function place() {
-  const w = innerWidth, R = narrow.matches ? Math.min(w * .36, 300) : Math.min(w * .19, 390);
+  const big = matchMedia("(min-width:3200px) and (min-height:1200px)").matches ? 1.8 : matchMedia("(min-width:2200px) and (min-height:900px)").matches ? 1.3 : 1;
+  const w = innerWidth, R = narrow.matches ? Math.min(w * .36, 300) : Math.min(w * .19, 390 * big);
   cards.forEach((c, i) => {
     const a = i * STEP + angle, z = Math.cos(a), x = Math.sin(a) * R, s = .62 + (z + 1) * .23;
-    c.style.transform = `translate(-50%,-50%) translate(${x}px,${z * 78}px) perspective(900px) rotateY(${Math.sin(a) * 38}deg) scale(${s})`;
+    c.style.transform = `translate(-50%,-50%) translate(${x}px,${z * 78 * big}px) perspective(900px) rotateY(${Math.sin(a) * 38}deg) scale(${s})`;
     c.style.zIndex = z > 0 ? 31 + Math.round(z * 8) : 10 + Math.round(z * 8);
     c.lastElementChild.style.opacity = z > 0 ? 0 : -z * .55;
   });
