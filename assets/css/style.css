@@ -200,3 +200,11 @@ footer{background:var(--pale);text-align:center;padding:44px 20px 36px}footer b{
   .more summary::after{content:"+";font:700 24px/1 var(--pop);color:var(--violet)}.more [open] summary::after{content:"−"}.more details p{margin:0}
 }
 @media(prefers-reduced-motion:reduce){#sheet[open]{animation:none}.mod{transition:none}}
+
+/* Resalta la figura (sombra oscura, sin filo claro), la luz de fondo y la tarjeta del frente. */
+.figure{filter:drop-shadow(0 12px 22px #1a065e8c)}
+.orbit{background:radial-gradient(ellipse 30% 56% at 73% 44%,#b9adff,#8f7fe8 46%,var(--violet) 100%),var(--violet)}
+@media(max-width:900px){.orbit{background:radial-gradient(ellipse 62% 40% at 50% 60%,#b0a3fb,#8676e0 50%,var(--violet) 100%),var(--violet)}}
+@media(max-width:679px){.orbit{background:var(--violet)}}
+.card{transition:border-color .3s,box-shadow .3s}
+.card.is-front{border:3px solid #fff;box-shadow:0 24px 44px #1a065ebf}

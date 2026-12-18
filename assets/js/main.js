@@ -227,6 +227,7 @@ function place() {
   const k = ((Math.round(-angle / STEP) % N) + N) % N;
   if (k === front) return;
   front = k;
+  cards.forEach((c, i) => c.classList.toggle("is-front", i === k));
   const p = PROJECTS[k], n = $("#ringName");
   n.textContent = t(p.name); n.href = "#" + p.id;
   $("#ringGo").innerHTML = `${chip(p)}<p>${esc(t(p.solves))}</p>${demoBtn(p) || `<a class="btn ghost" href="#${p.id}">${esc(t(T.how))}</a>`}`;
