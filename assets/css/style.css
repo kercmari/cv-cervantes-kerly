@@ -290,3 +290,10 @@ details{width:100%;margin-top:14px;border-top:1px solid #ddd8ef}summary{cursor:p
   .contact-card .mail{margin-top:8px;font-size:14.5px;line-height:1.4}
   .contact img{height:280px}.verse{--h:280px;width:calc(.8*var(--h) - 12px);right:14px;top:11px;font-size:14px}
 }
+
+/* Menú lateral: el nombre sale debajo del ícono, dentro del botón, para no tapar el texto de al lado. */
+@media(min-width:901px) and (orientation:landscape),(min-width:1301px){
+  .side a{flex-direction:column;justify-content:center;padding:0 9px}
+  .side span{max-height:0;font-size:12px;line-height:16px;font-weight:600;opacity:0;transition:max-width .2s,max-height .2s,opacity .2s}
+  .side a:hover span,.side a:focus-visible span{max-width:76px;max-height:16px;padding-left:0;opacity:1}
+}
