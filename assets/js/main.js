@@ -155,10 +155,25 @@ for (const ev of ["pointerover", "touchstart", "focusin"]) addEventListener(ev, 
   document.head.append(Object.assign(document.createElement("link"), { rel: "preconnect", href: a.origin }));
 }, { passive: true });
 
+/* Contacto: el tema escribe el mensaje; si la persona ya escribió algo propio, no se borra. */
+const msg = $("#fmsg");
+let topic = -1;
+const own = () => msg.value.trim() && !TOPICS.some(([, b]) => b.includes(msg.value.trim()));
+function drawTopics() {
+  if (topic >= 0 && !own()) msg.value = t(TOPICS[topic][1]);
+  $("#topics").innerHTML = TOPICS.map(([a], i) => `<button type="button" data-i="${i}" aria-pressed="${i === topic}">${esc(t(a))}</button>`).join("");
+}
+$("#topics").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const i = +b.dataset.i, text = t(TOPICS[i][1]);
+  if (own()) msg.value = msg.value.trim() + "\n" + text; else msg.value = text;
+  topic = i;
+  $$("#topics button").forEach((x, k) => x.setAttribute("aria-pressed", k === i));
+};
 $("#form").onsubmit = e => {
   e.preventDefault();
-  const n = $("#fname").value.trim(), m = $("#fmsg").value.trim();
-  open("https://wa.me/593962206252?text=" + encodeURIComponent(L ? `Hi Kerly, I'm ${n}. ${m}` : `Hola Kerly, soy ${n}. ${m}`), "_blank", "noopener");
+  const n = $("#fname").value.trim(), m = msg.value.trim() || (L ? "I saw your portfolio and would like to talk." : "Vi tu portafolio y me gustaría conversar.");
+  open("https://wa.me/593962206252?text=" + encodeURIComponent(L ? `Hi Kerly${n ? `, I'm ${n}` : ""}. ${m}` : `Hola Kerly${n ? `, soy ${n}` : ""}. ${m}`), "_blank", "noopener");
 };
 
 /* Las portadas de los videos se piden poco antes de verse. */
@@ -203,7 +218,8 @@ function render() {
   $("#facts").innerHTML = FACTS.map(([a, b]) => `<div><dt>${esc(t(a))}</dt><dd>${esc(t(b))}</dd></div>`).join("");
   $("#proList").innerHTML = PRO.map(([a, b]) => `<li><b>${esc(t(a))}</b>${esc(t(b))}</li>`).join("");
   $("#studyList").innerHTML = STUDY.map(([a, b]) => `<li><b>${esc(t(a))}</b>${esc(t(b))}</li>`).join("");
-  drawSkills(); typeRoles();
+  $$("[data-ph]").forEach(e => e.placeholder = t(T[e.dataset.ph]));
+  drawSkills(); drawTopics(); typeRoles();
   const cv = `CV_Kerly_Cervantes_${L ? "EN" : "ES"}.pdf`;
   $("#cv").href = "assets/cv/" + cv; $("#cv").download = cv; $("#cv").hreflang = L ? "en" : "es"; $("#cv").setAttribute("aria-label", t(T.cv) + " (PDF)"); $("#cv").title = t(T.cv) + " (PDF)";
 

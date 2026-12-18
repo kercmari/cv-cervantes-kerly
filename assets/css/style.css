@@ -212,3 +212,16 @@ footer{background:var(--pale);text-align:center;padding:44px 20px 36px}footer b{
 @media(max-width:679px){.orbit{background:var(--violet)}}
 .card{transition:border-color .3s,box-shadow .3s}
 .card.is-front{border:3px solid #fff;box-shadow:0 24px 44px #1a065ebf}
+
+/* Contacto rápido: temas que escriben el mensaje y envío por WhatsApp (verde = WhatsApp). */
+.sr{position:absolute!important;width:1px;height:1px;margin:0!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.contact-card>p:not(.mail){margin:6px 0 14px}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.topics button{min-height:44px;padding:0 15px;border-radius:99px;border:1.5px solid #cfc8ee;background:#fff;color:var(--deep);font-weight:600;font-size:15.5px;transition:background .15s,color .15s}
+.topics [aria-pressed=false]:hover{background:#f0eff5}.topics [aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:#fff}
+.contact-card textarea,.contact-card input{display:block;background:var(--pale);border-color:#cfc8ee;border-radius:14px;padding:12px 15px;margin:0 0 10px;font-size:17px}
+.contact-card textarea{min-height:78px;field-sizing:content;max-height:180px;resize:none}
+.contact-card ::placeholder{color:#5b6570;opacity:1}
+.contact-card .btn.wa{margin-top:4px;gap:10px;background:#0b7a47;border-color:#0b7a47;font-size:18px}.btn.wa:hover{background:#086038;border-color:#086038}.btn.wa .ic{width:24px;height:24px}
+.contact-card .mail{line-height:1.5}.contact-card .mail a{font-weight:700;white-space:nowrap}
+@media(max-width:679px){.contact>img{height:40vw;object-position:50% 0}.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.topics button{padding:0 6px}.contact-card{padding:22px 20px 40px}.contact-card h2{font-size:26px}}

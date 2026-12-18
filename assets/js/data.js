@@ -27,9 +27,9 @@ const T = {
   videoTitle:["También edito lo que construyo","I also edit what I build"],
   videoLead:["Programé mi propio set de grabación, con subtítulos, animaciones y doblaje. Elige un video.","I coded my own recording studio, with captions, animation and dubbing. Pick a video."],
   moreTitle:["Más cosas que he construido","More things I've built"],
-  contactTitle:["¿Qué proceso quieres resolver?","Which process do you want to fix?"],
-  contactText:["Cuéntame qué hace hoy tu equipo a mano. Trabajo en remoto desde Guayaquil.","Tell me what your team still does by hand. I work remotely from Guayaquil."],
-  formName:["Tu nombre","Your name"], formMsg:["Tu mensaje","Your message"], formSend:["Enviar por WhatsApp","Send on WhatsApp"], orMail:["O escríbeme a","Or write to"],
+  contactTitle:["¿Qué quieres resolver?","What do you want to solve?"],
+  contactText:["Toca un tema y el mensaje se escribe solo.","Tap a topic and the message writes itself."], topicsLabel:["Temas","Topics"],
+  formName:["Tu nombre","Your name"], formMsg:["Tu mensaje","Your message"], formSend:["Enviar mensaje","Send message"], phMsg:["Escribe tu mensaje","Write your message"], phName:["Tu nombre (opcional)","Your name (optional)"], orMail:["Trabajo en remoto desde Guayaquil. También por correo:","I work remotely from Guayaquil. Also by email:"],
   verse:["Y todo lo que hagáis, hacedlo de corazón, como para el Señor y no para los hombres. Colosenses 3:23","And whatever you do, do it heartily, as to the Lord and not to men. Colossians 3:23"],
   play:["Reproducir","Play"], pause:["Pausar","Pause"],
   sample:["Grabación real en WhatsApp, recortada y con los datos personales tapados. El pago es simulado.","Real WhatsApp recording, trimmed and with personal data hidden. The payment is simulated."],
@@ -66,6 +66,14 @@ const STUDY = [
   [["Full Stack Developer","Full Stack Developer"],["ESPOL, 2024","ESPOL, 2024"]],
   [["FullStack Web Dev","FullStack Web Dev"],["HackWomen México, 2024","HackWomen Mexico, 2024"]],
   [["ISO/IEC 27000, seguridad de la información","ISO/IEC 27000, information security"],["SGS, en curso","SGS, in progress"]]
+];
+
+/* Temas del contacto: [botón, mensaje que se escribe solo] */
+const TOPICS = [
+  [["Agente de IA","AI agent"],["Quiero un agente de IA para vender o atender por WhatsApp.","I want an AI agent to sell or give support on WhatsApp."]],
+  [["App o web","App or website"],["Necesito crear una app o una página web.","I need to build an app or a website."]],
+  [["Conectar sistemas","Connect systems"],["Necesito conectar sistemas que hoy no se hablan entre sí.","I need to connect systems that don't talk to each other."]],
+  [["Oferta de trabajo","Job offer"],["Tengo una oferta de trabajo y me gustaría conversar contigo.","I have a job offer and would like to talk with you."]]
 ];
 
 /* Estado de cada proyecto: [etiqueta, texto del botón de demo] */
