@@ -5,7 +5,19 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 /* Celular: los proyectos son módulos que se abren en una ficha, en vez de anillo y lista larga. */
 const phone = matchMedia("(max-width:679px)");
 let store = {}; try { store = localStorage; } catch {}
-let L = store.lang === "en" || (!store.lang && !navigator.language.startsWith("es")) ? 1 : 0;
+/* Idioma inicial: 1) ?lang=es o ?lang=en en el enlace, 2) el que la persona eligió antes, 3) el país según la
+   zona horaria (Latinoamérica y España: español; países de habla inglesa: inglés), 4) el idioma del navegador. */
+const ZONES_ES = /^(America\/(Argentina\/.+|Buenos_Aires|Catamarca|Cordoba|Jujuy|Mendoza|Rosario|Araguaina|Asuncion|Bahia|Bahia_Banderas|Belem|Boa_Vista|Bogota|Campo_Grande|Cancun|Caracas|Chihuahua|Ciudad_Juarez|Costa_Rica|Coyhaique|Cuiaba|Eirunepe|El_Salvador|Ensenada|Fortaleza|Guatemala|Guayaquil|Havana|Hermosillo|La_Paz|Lima|Maceio|Managua|Manaus|Matamoros|Mazatlan|Merida|Mexico_City|Monterrey|Montevideo|Noronha|Ojinaga|Panama|Porto_Acre|Porto_Velho|Puerto_Rico|Punta_Arenas|Recife|Rio_Branco|Santa_Isabel|Santarem|Santiago|Santo_Domingo|Sao_Paulo|Tegucigalpa|Tijuana)|Africa\/Ceuta|Africa\/Malabo|Atlantic\/Canary|Europe\/Madrid|Pacific\/Easter|Pacific\/Galapagos)$/;
+const ZONES_EN = /^(America|US|Canada|Australia)\/|^(Europe\/(London|Dublin|Belfast|Jersey|Guernsey|Isle_of_Man|Gibraltar)|Pacific\/(Auckland|Honolulu|Chatham|Guam)|Atlantic\/Bermuda)$/;
+function firstLang() {
+  const asked = new URLSearchParams(location.search).get("lang") || store.lang;
+  if (asked === "en" || asked === "es") return asked === "en" ? 1 : 0;
+  let zone = ""; try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch {}
+  if (ZONES_ES.test(zone)) return 0;
+  if (ZONES_EN.test(zone)) return 1;
+  return navigator.language.startsWith("es") ? 0 : 1;
+}
+let L = firstLang();
 const t = v => Array.isArray(v) ? v[L] : v;
 const N = PROJECTS.length, STEP = 2 * Math.PI / N;
 let area = 0, front = -1, angle = 0, target = 0, cards = [];
