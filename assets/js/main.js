@@ -139,6 +139,7 @@ function openSheet(i) {
   el.before(slot); $("#sheetBody").append(el);
   $("#sheetNo").textContent = `${shown + 1} ${t(T.of)} ${N}`;
   if (!sheet.open) sheet.showModal();
+  track("ficha-" + PROJECTS[shown].id, "Ficha en celular: " + [PROJECTS[shown].name].flat()[0]);
   $("#sheetBody").scrollTop = 0;
 }
 $("#sPrev").onclick = () => openSheet(shown - 1);
@@ -164,6 +165,21 @@ for (const ev of ["pointerover", "touchstart", "focusin"]) addEventListener(ev, 
   document.head.append(Object.assign(document.createElement("link"), { rel: "preconnect", href: a.origin }));
 }, { passive: true });
 
+/* Conteo de clics en GoatCounter: sin cookies ni datos personales. Si está bloqueado, la página sigue igual. */
+const track = (path, title) => { try { window.goatcounter?.count?.({ path, title, event: true }); } catch {} };
+addEventListener("click", e => {
+  const a = e.target.closest?.("a[href],[data-play]");
+  if (!a) return;
+  if (a.id === "cv") return track("cv-" + (L ? "en" : "es"), "Descarga del CV en " + (L ? "inglés" : "español"));
+  if (a.dataset.play) return track("video-hunter", "Video de Hunter Bot");
+  const p = PROJECTS.find(p => p.demo && a.href === new URL(p.demo).href);
+  if (p) return track("demo-" + p.id, "Demo: " + [p.name].flat()[0]);
+  if (a.protocol === "mailto:") return track("contacto-correo", "Clic en el correo");
+  if (a.hostname === "wa.me") return track("contacto-whatsapp-icono", "Clic en el ícono de WhatsApp");
+  if (/^https?:$/.test(a.protocol) && a.hostname !== location.hostname) track("enlace-" + a.hostname.replace("www.", ""), "Enlace a " + a.hostname);
+}, true);
+addEventListener("toggle", e => { const c = e.target.open && e.target.closest?.(".item"); if (c) track("detalle-" + c.id, "Abrió «Cómo lo resolví»: " + c.id); }, true);
+
 /* Contacto: el tema escribe el mensaje; si la persona ya escribió algo propio, no se borra. */
 const msg = $("#fmsg");
 let topic = -1;
@@ -182,6 +198,7 @@ $("#topics").onclick = e => {
 $("#form").onsubmit = e => {
   e.preventDefault();
   const n = $("#fname").value.trim(), m = msg.value.trim() || (L ? "I saw your portfolio and would like to talk." : "Vi tu portafolio y me gustaría conversar.");
+  track("contacto-whatsapp-formulario", "Envió el formulario por WhatsApp");
   open("https://wa.me/593962206252?text=" + encodeURIComponent(L ? `Hi Kerly${n ? `, I'm ${n}` : ""}. ${m}` : `Hola Kerly${n ? `, soy ${n}` : ""}. ${m}`), "_blank", "noopener");
 };
 
