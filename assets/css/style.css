@@ -293,9 +293,9 @@ details{width:100%;margin-top:14px;border-top:1px solid #ddd8ef}summary{cursor:p
 
 /* Menú lateral: el nombre sale debajo del ícono, dentro del botón, para no tapar el texto de al lado. */
 @media(min-width:901px) and (orientation:landscape),(min-width:1301px){
-  .side a{flex-direction:column;justify-content:center;padding:0 9px}
-  .side span{max-height:0;font-size:12px;line-height:16px;font-weight:600;opacity:0;transition:max-width .2s,max-height .2s,opacity .2s}
-  .side a:hover span,.side a:focus-visible span{max-width:76px;max-height:16px;padding-left:0;opacity:1}
+  .side{gap:6px}.side a{flex-direction:column;justify-content:center;height:60px;min-width:60px;padding:0 11px;border-radius:30px}.side .ic{flex:none}
+  .side span{max-height:0;font-size:14px;line-height:18px;font-weight:600;opacity:0;transition:max-width .2s,max-height .2s,opacity .2s}
+  .side a:hover span,.side a:focus-visible span{max-width:92px;max-height:18px;padding-left:0;margin-top:2px;opacity:1}
 }
 
 /* Teléfonos y tabletas: contacto llena justo la pantalla; el espacio que sobra lo toma el cuadro de mensaje. */
