@@ -61,10 +61,11 @@ dl{margin:0;display:grid;gap:13px}dl div{border-left:4px solid var(--amber);padd
 .card img{width:100%;height:100%;object-fit:cover;object-position:left top;pointer-events:none}
 .card b{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:12px;font:800 clamp(15px,1.5vw,22px)/1.1 var(--disp)}
 .card i{position:absolute;inset:0;background:#3a14a8;pointer-events:none}
-.ring-ctl{display:flex;align-items:center;gap:12px}
-.ring-ctl button{width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:none;color:#fff;font-size:19px}
-.ring-ctl button:hover{background:#fff;color:var(--deep)}
-.ring-ctl a{min-width:9.5em;text-align:center;font-weight:700;text-underline-offset:5px;padding:10px 0}
+/* Flechas debajo del anillo, a los lados de la figura. */
+.ring-ctl{position:absolute;left:73%;bottom:4.5%;translate:-50% 0;z-index:46;width:300px;display:flex;justify-content:space-between;pointer-events:none}
+.ring-ctl button{pointer-events:auto;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;border:0;background:#fff;color:var(--deep);box-shadow:0 10px 24px #1a065e66;transition:transform .2s,background .2s}
+.ring-ctl button:hover{background:#e4defc;transform:scale(1.07)}
+.ring-name{display:inline-block;font:800 clamp(26px,2.3vw,36px)/1.15 var(--disp);text-decoration:none;padding:6px 0}.ring-name:hover{text-decoration:underline;text-underline-offset:6px}
 
 
 /* Ámbar = algo que se puede probar. No usarlo en otros botones. */
@@ -74,7 +75,7 @@ dl{margin:0;display:grid;gap:13px}dl div{border-left:4px solid var(--amber);padd
 .chip{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:4px 13px;font-weight:700;font-size:14px;background:#eceaf6;color:var(--deep)}
 .chip.is-live{background:#dcf7e6;color:#0b5a2d}.chip.is-live::before{content:"";width:9px;height:9px;border-radius:50%;background:#17a355;animation:pulse 2s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 #17a35599}70%,100%{box-shadow:0 0 0 9px #17a35500}}
 .chip.is-video,.chip.is-account{background:#fff0cf;color:#5f3f00}
-.ring-go{margin-top:20px;min-height:170px}.ring-go p{margin:12px 0 18px;font-weight:600;min-height:3.2em}
+.ring-go{margin-top:8px;min-height:170px}.ring-go p{margin:12px 0 18px;font-weight:600;min-height:3.2em}
 .work{padding-block:clamp(60px,7vw,104px);background:var(--pale)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.4vw,34px)}
 .sub{text-align:center;margin:clamp(56px,6vw,88px) 0 34px;font-size:clamp(24px,2.4vw,34px)}
@@ -160,7 +161,7 @@ footer{background:var(--pale);text-align:center;padding:44px 20px 36px}footer b{
 .toggle{width:44px;height:44px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;font-size:13px;box-shadow:0 4px 14px #0005}
 .lang button{min-height:40px}
 /* Celular: el anillo entra completo en la pantalla, sobre el menú inferior. */
-@media(max-width:900px){.orbit{padding-top:34px}.orbit-copy>p{display:none}.ring-ctl{margin-top:14px}.ring-go{margin-top:12px}.ring-go p{margin:8px 0 12px;min-height:0}.stage{height:max(370px,calc(100svh - 348px))}}
+@media(max-width:900px){.orbit{padding-top:34px}.orbit-copy>p{display:none}.ring-ctl{left:50%;bottom:78px}.ring-name{margin-top:8px}.ring-go{margin-top:12px}.ring-go p{margin:8px 0 12px;min-height:0}.stage{height:max(370px,calc(100svh - 348px))}}
 /* Celular y tableta: la sección del anillo llena la pantalla y pasa por detrás del menú, sin franja clara. */
 @media(max-width:900px){.orbit{display:flex;flex-direction:column;min-height:100svh;padding-bottom:58px}.orbit-copy{flex:none}.stage{flex:1 0 370px;height:auto}}
 /* Tableta: dos columnas y retrato más grande. */
@@ -183,7 +184,7 @@ footer{background:var(--pale);text-align:center;padding:44px 20px 36px}footer b{
 .sheet-top button{width:46px;height:46px;border-radius:50%;border:0;background:#f0eff5;color:var(--ink);font-size:18px}#sClose{margin-left:auto;background:var(--violet);color:#fff}
 #sheetBody{overflow-y:auto;overscroll-behavior:contain}#sheetBody .item{border-radius:0;box-shadow:none;transform:none}
 @media(max-width:679px){
-  #demos,.stage,.ring-ctl,.ring-go{display:none}
+  #demos,.stage,.ring-ctl,.ring-name,.ring-go{display:none}
   .orbit{display:block;min-height:0;padding:40px 16px 48px}.orbit-copy{padding:0 4px}.orbit-copy>p.tap{display:block;margin:8px 0 20px;font-size:17px}
   .mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mods li:first-child{grid-column:1/-1}
   .mod{display:flex;flex-direction:column;height:100%;border-radius:18px;overflow:hidden;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 10px 24px #1a065e55;transition:transform .15s}.mod:active{transform:scale(.97)}
